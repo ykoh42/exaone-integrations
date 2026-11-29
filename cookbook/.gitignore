@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.env*
+.validation-venv/
+design-audit/
+__pycache__/

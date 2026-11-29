@@ -1,0 +1,42 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import nova from 'starlight-theme-nova';
+import { navigation } from './src/navigation.mjs';
+
+const [owner, repository] = process.env.GITHUB_ACTIONS === 'true'
+  ? (process.env.GITHUB_REPOSITORY ?? '').split('/')
+  : [];
+
+export default defineConfig({
+  ...(owner && repository ? {
+    site: `https://${owner}.github.io`,
+    base: repository.toLowerCase() === `${owner.toLowerCase()}.github.io` ? '/' : `/${repository}`,
+  } : {}),
+  integrations: [
+    starlight({
+      title: 'EXAONE Cookbook',
+      defaultLocale: 'root',
+      locales: { root: { label: '한국어', lang: 'ko' }, en: { label: 'English', lang: 'en' } },
+      plugins: [nova({ nav: navigation })],
+      components: {
+        Header: './src/components/Header.astro',
+        Search: './src/components/Search.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
+      customCss: ['./src/styles/custom.css'],
+      sidebar: [
+        { slug: 'getting-started' },
+        { label: '연결 가이드', translations: { en: 'Connection guides' }, items: [
+          { slug: 'agents/hermes' },
+          { slug: 'agents/opencode' },
+          { slug: 'agents/openclaw' },
+          { slug: 'agents/pi' },
+          { slug: 'agents/openwiki' },
+          { slug: 'agents/strands-harness' },
+          { slug: 'agents/deepseek-harness' },
+          { slug: 'agents/deep-agents' },
+        ] },
+      ],
+    }),
+  ],
+});

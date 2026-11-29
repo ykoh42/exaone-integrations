@@ -1,0 +1,78 @@
+---
+title: OpenCode
+description: Connect EXAONE to OpenCode.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Connect EXAONE to OpenCode to explore a project and work on code.
+
+## Prerequisites
+
+Set your [EXAONE API key](../../getting-started/) in the terminal you will use, and install OpenCode.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+You need [Node.js and npm](https://nodejs.org/en/download).
+
+```bash
+npm install -g @opencode/cli
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Download the Windows CLI from the [official OpenCode installation page](https://opencode.ai/docs/), extract it, add the folder containing the executable to PATH, and open a new PowerShell window. For WSL, use the macOS / Linux / WSL instructions instead.
+
+</TabItem>
+</Tabs>
+
+## Connect EXAONE
+
+Add the following to `opencode.json` in your project directory. If the file already exists, merge the settings without removing your existing configuration.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "exaone/k-exaone_v2.5",
+  "providers": {
+    "exaone": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "EXAONE",
+      "settings": {
+        "baseURL": "https://api.exaone.ai/v1",
+        "apiKey": "{env:EXAONE_API_KEY}"
+      },
+      "models": {
+        "k-exaone_v2.5": {
+          "name": "K-EXAONE 2.5",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "temperature": true,
+            "reasoning": {"supported": true}
+          },
+          "compatibility": {"reasoningField": "reasoning_content"},
+          "body": {
+            "chat_template_kwargs": {"preserve_thinking": true}
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## Run OpenCode
+
+In the terminal where you set the API key, change to your project directory and run:
+
+```bash
+opencode --standalone
+```
+
+For example, ask it to explain the project's main files. OpenCode can access files and run commands, so check your working directory and request.
+
+[Official EXAONE OpenCode guide](https://docs.exaone.ai/en/docs/agent-start) · [OpenCode documentation](https://opencode.ai/docs/)

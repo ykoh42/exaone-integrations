@@ -1,0 +1,37 @@
+---
+title: EXAONE을 다양한 환경에서 활용하세요
+description: 에이전트와 프레임워크에 EXAONE API를 연결하는 방법을 살펴보세요.
+template: splash
+hero:
+  tagline: 사용하고 있는 에이전트와 프레임워크에 EXAONE을 연결해 보세요.
+  actions:
+    - text: 연결 가이드 보기
+      link: '#examples'
+      icon: right-arrow
+    - text: API 키 준비하기
+      link: getting-started/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<div class="intro-note">K-EXAONE 2.5</div>
+
+<span id="examples"></span>
+
+## 연결 가이드
+
+관심 있는 가이드를 선택해 연결부터 실행까지 따라 해 보세요.
+
+<CardGrid>
+  <LinkCard title="Hermes Agent" description="터미널에서 일하는 AI 에이전트" href="agents/hermes/" />
+  <LinkCard title="OpenCode" description="프로젝트에서 대화하며 코드 작업하기" href="agents/opencode/" />
+  <LinkCard title="OpenClaw" description="도구를 활용해 작업하는 AI 에이전트" href="agents/openclaw/" />
+  <LinkCard title="Pi Coding Agent" description="확장 기능과 함께 코드 작업하기" href="agents/pi/" />
+  <LinkCard title="OpenWiki" description="Pi로 코드베이스 위키 생성하기" href="agents/openwiki/" />
+  <LinkCard title="Strands Harness CLI" description="터미널에서 Strands 하네스 실행하기" href="agents/strands-harness/" />
+  <LinkCard title="DeepSeek Harness" description="DeepSeek 하네스로 작업 요청하기" href="agents/deepseek-harness/" />
+  <LinkCard title="Deep Agents Code" description="터미널에서 코드베이스 작업하기" href="agents/deep-agents/" />
+</CardGrid>
+
+[API 키, 사용 한도와 FAQ](getting-started/)

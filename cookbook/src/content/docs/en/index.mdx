@@ -1,0 +1,37 @@
+---
+title: Bring EXAONE to your workflow
+description: Learn how to connect the EXAONE API to agents and frameworks.
+template: splash
+hero:
+  tagline: Connect EXAONE to the agents and frameworks you already use.
+  actions:
+    - text: Explore guides
+      link: '#examples'
+      icon: right-arrow
+    - text: Get an API key
+      link: getting-started/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<div class="intro-note">K-EXAONE 2.5</div>
+
+<span id="examples"></span>
+
+## Connection guides
+
+Choose a guide and follow the steps to connect and run it.
+
+<CardGrid>
+  <LinkCard title="Hermes Agent" description="A personal AI agent for tasks in your terminal" href="agents/hermes/" />
+  <LinkCard title="OpenCode" description="Chat and work on code in your project" href="agents/opencode/" />
+  <LinkCard title="OpenClaw" description="An AI agent that works with tools" href="agents/openclaw/" />
+  <LinkCard title="Pi Coding Agent" description="Work on code with extensions" href="agents/pi/" />
+  <LinkCard title="OpenWiki" description="Create a codebase wiki with Pi" href="agents/openwiki/" />
+  <LinkCard title="Strands Harness CLI" description="Run the Strands harness in your terminal" href="agents/strands-harness/" />
+  <LinkCard title="DeepSeek Harness" description="Run a task with DeepSeek Harness" href="agents/deepseek-harness/" />
+  <LinkCard title="Deep Agents Code" description="Work on a codebase from your terminal" href="agents/deep-agents/" />
+</CardGrid>
+
+[API keys, usage limits, and FAQ](getting-started/)

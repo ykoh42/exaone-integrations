@@ -1,0 +1,36 @@
+---
+title: Strands Harness CLI
+description: Connect EXAONE to Strands CLI.
+---
+
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Load a harness using EXAONE in Strands CLI and ask it about a project.
+
+## Prerequisites
+
+On Windows, macOS, or Linux, prepare Node.js 22.12 or later and an [EXAONE API key](../../getting-started/). Install these packages in the project directory you want to work with, or start in a separate directory:
+
+```bash
+npm install @strands-agents/cli @strands-agents/harness strands-exaone
+```
+
+## Connect EXAONE
+
+Save this code as `agent.ts` in the working directory.
+
+<CodeFile path="src/samples/strands_cli_agent.ts" title="agent.ts" />
+
+The retry strategy follows delays supplied by the EXAONE server, and the `read` setting avoids sending images to the text-only model.
+
+## Run the CLI
+
+Run this command from the same directory:
+
+```bash
+npx strands --agent ./agent.ts
+```
+
+For example, ask it to explain the project's main files, then ask a follow-up question. The harness can access files and run commands, so check your working directory and request.
+
+[Official Strands CLI guide](https://strandsagents.com/docs/user-guide/harness/quickstart/) · [Python SDK usage](https://pypi.org/project/strands-exaone/)

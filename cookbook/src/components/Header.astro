@@ -1,0 +1,100 @@
+---
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { Icon } from '@astrojs/starlight/components';
+import { navigation } from '../navigation.mjs';
+
+const { hasSidebar, locale } = Astro.locals.starlightRoute;
+const language = locale === 'en' ? 'en' : 'root';
+const localize = (value) => typeof value === 'string' ? value : value[language];
+---
+
+<div class="box-border flex h-full items-center gap-2">
+  <div class="-m-3 overflow-clip p-3 flex min-w-0"><SiteTitle /></div>
+  <nav aria-label={language === 'en' ? 'Site navigation' : '사이트 탐색'} class="flex flex-1 flex-row gap-4 overflow-x-auto py-3 pr-4 pl-4 text-sm font-medium max-md:**:hidden xl:gap-6 xl:pl-6">
+    {navigation.map((item) => <a class="-m-1.5 rounded-md p-1.5 text-(--sl-color-gray-3) no-underline hover:text-(--sl-color-white) focus-visible:outline-offset-0" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${localize(item.href)}`}>{localize(item.label)}</a>)}
+  </nav>
+  <div class="flex md:max-w-60 md:flex-1 print:hidden"><Search /></div>
+  <div class="hidden items-center gap-2 md:flex print:hidden"><SocialIcons /><LanguageSelect /><ThemeSelect /></div>
+  {hasSidebar && <div class="flex items-center gap-2 md:hidden print:hidden">
+    <button type="button" data-mobile-menu aria-label={Astro.locals.t('menuButton.accessibleLabel')} aria-controls="starlight__sidebar" aria-expanded="false" class="mobile-menu-button">
+      <Icon name="bars" class="menu-open-icon" /><Icon name="close" class="menu-close-icon" />
+    </button>
+  </div>}
+</div>
+<span class="copy-announcer" role="status" aria-live="polite" aria-atomic="true"></span>
+
+<script>
+  // Retain Nova's code blocks while using a native button with accurate clipboard feedback.
+  void customElements.whenDefined('nova-code-copy-button').then(() => {
+    const korean = document.documentElement.lang === 'ko';
+    const announcer = document.querySelector<HTMLElement>('.copy-announcer');
+    let lastAnnouncement = '';
+
+    document.querySelectorAll<HTMLElement>('nova-code-copy-button').forEach((original) => {
+      const copyButton = document.createElement('button');
+      const label = korean ? '코드 복사' : 'Copy code';
+      copyButton.type = 'button';
+      copyButton.className = 'cookbook-copy-button';
+      copyButton.setAttribute('aria-label', label);
+      copyButton.title = label;
+      const icon = original.firstElementChild?.cloneNode(true);
+      if (icon instanceof HTMLElement) {
+        icon.setAttribute('aria-hidden', 'true');
+        copyButton.append(icon);
+      } else {
+        copyButton.textContent = korean ? '복사' : 'Copy';
+      }
+      const originalContent = [...copyButton.childNodes].map((node) => node.cloneNode(true));
+      let resetTimer: ReturnType<typeof setTimeout> | undefined;
+      copyButton.addEventListener('click', async () => {
+        clearTimeout(resetTimer);
+        let message: string;
+        try {
+          await navigator.clipboard.writeText(original.dataset.code || '');
+          message = korean ? '복사 완료' : 'Copied';
+        } catch {
+          message = korean ? '복사 실패' : 'Copy failed';
+        }
+        copyButton.textContent = message;
+        copyButton.setAttribute('aria-label', message);
+        const announcement = message === lastAnnouncement ? message + '\u00a0' : message;
+        if (announcer) {
+          announcer.textContent = announcement;
+          lastAnnouncement = message;
+        }
+        resetTimer = setTimeout(() => {
+          copyButton.replaceChildren(...originalContent.map((node) => node.cloneNode(true)));
+          copyButton.setAttribute('aria-label', label);
+          if (announcer?.textContent === announcement) announcer.textContent = '';
+        }, 2000);
+      });
+      original.replaceWith(copyButton);
+    });
+  });
+
+  const button = document.querySelector<HTMLButtonElement>('[data-mobile-menu]');
+  const sidebar = document.getElementById('starlight__sidebar');
+  if (button && sidebar) {
+    const setExpanded = (expanded: boolean) => {
+      button.setAttribute('aria-expanded', String(expanded));
+      document.body.toggleAttribute('data-mobile-menu-expanded', expanded);
+      document.querySelectorAll<HTMLElement>('.main-frame, .sl-skip-link').forEach((element) => {
+        element.toggleAttribute('inert', expanded);
+      });
+    };
+    button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setExpanded(false);
+        button.focus();
+      }
+    });
+    matchMedia('(min-width: 50rem)').addEventListener('change', (event) => {
+      if (event.matches) setExpanded(false);
+    });
+  }
+</script>

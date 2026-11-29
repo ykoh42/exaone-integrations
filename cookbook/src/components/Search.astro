@@ -1,0 +1,16 @@
+---
+import NovaSearch from 'starlight-theme-nova/components/Search.astro';
+---
+
+<NovaSearch {...Astro.props} />
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+  const label = button?.querySelector('span[aria-hidden="true"]');
+  if (button && label) {
+    label.removeAttribute('aria-hidden');
+    label.classList.remove('sl-hidden', 'md:sl-block');
+    label.classList.add('cookbook-search-label');
+    button.removeAttribute('aria-label');
+  }
+</script>

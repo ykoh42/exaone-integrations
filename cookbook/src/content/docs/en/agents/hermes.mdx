@@ -1,0 +1,65 @@
+---
+title: Hermes Agent
+description: Connect EXAONE to Hermes Agent.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Connect EXAONE to Hermes Agent and ask it to work from your terminal.
+
+## Prerequisites
+
+Set your [EXAONE API key](../../getting-started/) and follow the [Hermes installation guide](https://hermes-agent.nousresearch.com/docs/getting-started/installation).
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+```
+
+</TabItem>
+</Tabs>
+
+On Windows, open a new PowerShell window after installation and set the API key again.
+
+## Connect EXAONE
+
+Install the EXAONE provider from the Hermes plugin catalog.
+
+```bash
+hermes plugins install exaone-provider
+```
+
+```bash
+hermes model
+```
+
+Select **EXAONE API Platform** and `k-exaone_v2.5`.
+
+## Reduce title-generation requests
+
+Concurrent conversation and title-generation requests can lead to a 429 response. This command disables the extra model call that improves the title.
+
+```bash
+hermes config set auxiliary.title_generation.model_upgrade_enabled false
+```
+
+## Run Hermes
+
+Run `hermes` in your working directory. For example, ask it to explain the project's main files and structure.
+
+```bash
+hermes
+```
+
+Hermes can access files and run commands, so check your working directory and request.
+
+[Official EXAONE agent guide](https://docs.exaone.ai/en/docs/agent-start)

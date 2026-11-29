@@ -1,0 +1,78 @@
+---
+title: OpenCode
+description: OpenCode에 EXAONE을 연결합니다.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+OpenCode에 EXAONE을 연결해 프로젝트를 탐색하고 코드 작업을 요청해 보세요.
+
+## 준비하기
+
+[EXAONE API 키](../../getting-started/)를 실행할 터미널에 설정하고 OpenCode를 설치하세요.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+[Node.js와 npm](https://nodejs.org/en/download)이 필요합니다.
+
+```bash
+npm install -g @opencode/cli
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+[OpenCode 공식 설치 페이지](https://opencode.ai/docs/)에서 Windows CLI를 내려받아 압축을 풀고, 실행 파일이 들어 있는 폴더를 PATH에 추가한 뒤 새 PowerShell을 여세요. WSL을 사용하는 경우에는 macOS / Linux / WSL 탭의 방법을 사용할 수 있습니다.
+
+</TabItem>
+</Tabs>
+
+## EXAONE 연결하기
+
+작업할 프로젝트의 `opencode.json`에 다음 설정을 추가하세요. 이미 파일이 있다면 기존 설정을 유지하면서 필요한 항목을 합쳐 넣으세요.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "exaone/k-exaone_v2.5",
+  "providers": {
+    "exaone": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "EXAONE",
+      "settings": {
+        "baseURL": "https://api.exaone.ai/v1",
+        "apiKey": "{env:EXAONE_API_KEY}"
+      },
+      "models": {
+        "k-exaone_v2.5": {
+          "name": "K-EXAONE 2.5",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "temperature": true,
+            "reasoning": {"supported": true}
+          },
+          "compatibility": {"reasoningField": "reasoning_content"},
+          "body": {
+            "chat_template_kwargs": {"preserve_thinking": true}
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## 실행하기
+
+API 키를 설정한 터미널에서 프로젝트 폴더로 이동해 실행하세요.
+
+```bash
+opencode --standalone
+```
+
+예를 들어 프로젝트의 주요 파일을 설명해 달라고 요청해 보세요. OpenCode는 파일과 명령에 접근할 수 있으므로 실행 위치와 요청 내용을 확인하세요.
+
+[EXAONE 공식 OpenCode 안내](https://docs.exaone.ai/ko/docs/agent-start) · [OpenCode 공식 안내](https://opencode.ai/docs/)

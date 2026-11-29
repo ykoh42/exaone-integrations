@@ -1,0 +1,45 @@
+---
+title: Get started
+description: Prepare to run the EXAONE examples.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Prepare your EXAONE API key, then follow the installation steps and code in any example.
+
+## 1. Set your API key
+
+Sign in to the [EXAONE API Platform](https://docs.exaone.ai/en/docs/overview), create an API key, and set it in the terminal where you will run the example.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+export EXAONE_API_KEY='your-api-key'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+$env:EXAONE_API_KEY = 'your-api-key'
+```
+
+</TabItem>
+</Tabs>
+If you run an agent in WSL on Windows, use the macOS / Linux / WSL command inside the WSL terminal.
+
+Set the environment variable in the terminal where you run the example. Check the relevant program's documentation for `.env` support. API calls consume your account quota.
+
+## Usage limits and FAQ
+
+Exceeding a rate limit can result in a `429` error. Check the response headers for your actual limits and remaining requests.
+
+For a higher daily limit, you can optionally consent to usage data analysis for AI model training and service improvement under **My Profile → Consent & Notification Settings** on the EXAONE platform. The API remains available if you do not opt in. The documentation does not state that this increases per-second or per-minute limits.
+
+- [Official rate limits](https://docs.exaone.ai/en/docs/rate-limits)
+- [EXAONE API FAQ](https://docs.exaone.ai/en/terms/faq)
+
+Each example covers installation and execution. The default model is hosted K-EXAONE 2.5.
+
+[Explore examples](../#examples)

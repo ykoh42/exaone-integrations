@@ -1,0 +1,37 @@
+---
+title: Deep Agents Code
+description: Deep Agents Code에 EXAONE을 연결합니다.
+---
+
+Deep Agents Code를 EXAONE에 연결해 터미널에서 코드베이스에 관한 작업을 요청해 보세요.
+
+## 준비하기
+
+macOS 또는 Linux에서 [uv](https://docs.astral.sh/uv/getting-started/installation/)와 [EXAONE API 키](../../getting-started/)를 준비하세요. Windows 네이티브는 공식 지원되지 않으므로 Windows에서는 WSL2 안에서 실행합니다.
+
+```bash
+uv tool install deepagents-code --with langchain-exaone --python 3.14
+```
+
+## EXAONE 연결하기
+
+`~/.deepagents` 폴더가 없다면 `mkdir -p ~/.deepagents`로 만들고, `~/.deepagents/config.toml`에 다음 항목을 추가하세요. 기존 설정이 있다면 파일 전체를 덮어쓰지 마세요.
+
+```toml
+[models.providers.exaone]
+class_path = "langchain_exaone:ChatEXAONE"
+api_key_env = "EXAONE_API_KEY"
+models = ["k-exaone_v2.5"]
+```
+
+## 실행하기
+
+작업할 프로젝트 폴더에서 실행하세요.
+
+```bash
+dcode --model exaone:k-exaone_v2.5
+```
+
+예를 들어 프로젝트의 주요 파일을 설명해 달라고 요청하고, 이어서 궁금한 점을 물어보세요. 에이전트는 파일과 명령에 접근할 수 있으므로 실행 위치와 요청 내용을 확인하세요.
+
+[Deep Agents Code 공식 안내](https://docs.langchain.com/oss/deepagents/code/quickstart) · [Python SDK 사용법](https://pypi.org/project/langchain-exaone/)

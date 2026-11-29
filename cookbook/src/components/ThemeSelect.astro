@@ -1,0 +1,26 @@
+---
+import { Toggle } from 'astro-theme-toggle/components';
+import { Icon } from '@astrojs/starlight/components';
+const isKorean = Astro.locals.starlightRoute.locale !== 'en';
+---
+
+<div class="size-8 overflow-visible">
+  <Toggle aria-label={isKorean ? '어두운 테마' : 'Dark theme'} aria-pressed="false" class="cookbook-theme-toggle flex size-8 rounded-md p-2 text-(--sl-color-text) transition hover:bg-gray-400/30 focus-visible:outline-offset-1 active:scale-90">
+    <Fragment slot="icon-light"><Icon name="sun" /></Fragment>
+    <Fragment slot="icon-dark"><Icon name="moon" /></Fragment>
+  </Toggle>
+</div>
+
+<script>
+  const updateThemeState = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    document.querySelectorAll('astro-theme-toggle').forEach((button) => {
+      button.setAttribute('aria-pressed', String(dark));
+    });
+  };
+  updateThemeState();
+  new MutationObserver(updateThemeState).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+</script>

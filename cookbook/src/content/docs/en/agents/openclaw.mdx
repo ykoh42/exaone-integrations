@@ -1,0 +1,80 @@
+---
+title: OpenClaw
+description: Connect EXAONE to OpenClaw.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Connect EXAONE to OpenClaw and ask the agent to work on a task.
+
+## Prerequisites
+
+Follow the [OpenClaw installation guide](https://docs.openclaw.ai/start/getting-started) and set your [EXAONE API key](../../getting-started/) in the environment.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+curl -fsSL https://openclaw.ai/install.sh | bash
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+iwr -useb https://openclaw.ai/install.ps1 | iex
+```
+
+</TabItem>
+</Tabs>
+
+## Connect EXAONE
+
+Merge the following into `~/.openclaw/openclaw.json`. If you already have a configuration, do not overwrite the whole file. The API key is read from the environment.
+
+```json
+{
+  "models": {
+    "providers": {
+      "exaone": {
+        "baseUrl": "https://api.exaone.ai/v1",
+        "apiKey": "${EXAONE_API_KEY}",
+        "api": "openai-completions",
+        "models": [{
+          "id": "k-exaone_v2.5",
+          "name": "K-EXAONE 2.5",
+          "reasoning": true,
+          "compat": {"supportedReasoningEfforts": ["low", "medium", "high", "max"]},
+          "input": ["text"],
+          "contextWindow": 524288
+        }]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {"primary": "exaone/k-exaone_v2.5"},
+      "models": {
+        "exaone/k-exaone_v2.5": {
+          "params": {
+            "chat_template_kwargs": {"preserve_thinking": true}
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## Run OpenClaw
+
+Validate the configuration and ask the agent to work on a task.
+
+```bash
+openclaw config validate
+openclaw agent exec --model exaone/k-exaone_v2.5 --thinking max "Explain the current project"
+```
+
+The agent can read files and run commands, so check your working directory and request.
+
+[OpenClaw custom provider guide](https://docs.openclaw.ai/concepts/model-providers/custom-providers)

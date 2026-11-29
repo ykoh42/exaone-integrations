@@ -1,0 +1,37 @@
+---
+title: Deep Agents Code
+description: Connect EXAONE to Deep Agents Code.
+---
+
+Connect EXAONE to Deep Agents Code and work with a codebase from your terminal.
+
+## Prerequisites
+
+On macOS or Linux, prepare [uv](https://docs.astral.sh/uv/getting-started/installation/) and an [EXAONE API key](../../getting-started/). Native Windows is not officially supported; on Windows, run this in WSL2.
+
+```bash
+uv tool install deepagents-code --with langchain-exaone --python 3.14
+```
+
+## Connect EXAONE
+
+If `~/.deepagents` does not exist, create it with `mkdir -p ~/.deepagents`. Add the following to `~/.deepagents/config.toml`. If the file already exists, keep your other settings.
+
+```toml
+[models.providers.exaone]
+class_path = "langchain_exaone:ChatEXAONE"
+api_key_env = "EXAONE_API_KEY"
+models = ["k-exaone_v2.5"]
+```
+
+## Run the CLI
+
+Run this command in the project directory:
+
+```bash
+dcode --model exaone:k-exaone_v2.5
+```
+
+For example, ask it to explain the project's main files, then ask a follow-up question. The agent can access files and run commands, so check your working directory and request.
+
+[Official Deep Agents Code guide](https://docs.langchain.com/oss/deepagents/code/quickstart) · [Python SDK usage](https://pypi.org/project/langchain-exaone/)
