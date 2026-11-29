@@ -160,13 +160,18 @@ async def test_harness_cancels_running_background_tool() -> None:
             )
             match = re.search(r"Task ID: ([^\s]+)", result["content"])
             assert match is not None
+            manager_names = {spec["function"]["name"] for spec in requests[-1]["tools"]} & {
+                "manage_background_task",
+                "strands_manage_background_task",
+            }
+            assert len(manager_names) == 1
             call = {
                 "tool_calls": [
                     {
                         "index": 0,
                         "id": "cancel_1",
                         "function": {
-                            "name": "strands_manage_background_task",
+                            "name": next(iter(manager_names)),
                             "arguments": json.dumps({"mode": "cancel", "task_id": match.group(1)}),
                         },
                     }
@@ -188,7 +193,7 @@ async def test_harness_cancels_running_background_tool() -> None:
             callback_handler=None,
             retry_strategy=None,
         )
-        await agent.invoke_async("Start and cancel the task.")
+        await asyncio.wait_for(agent.invoke_async("Start and cancel the task."), timeout=10)
     assert finished.wait(2)
     assert any(
         message.get("tool_call_id") == "cancel_1" and "cancel" in message["content"].lower()
