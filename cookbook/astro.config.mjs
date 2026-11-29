@@ -36,6 +36,11 @@ export default defineConfig({
           { slug: 'agents/deepseek-harness' },
           { slug: 'agents/deep-agents' },
         ] },
+        { label: '에이전트 직접 만들기', translations: { en: 'Build agents' }, items: [
+          { slug: 'frameworks/strands' },
+          { slug: 'frameworks/langchain' },
+          { slug: 'frameworks/langgraph' },
+        ] },
       ],
     }),
   ],

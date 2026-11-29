@@ -3,7 +3,7 @@ title: OpenWiki
 description: Pi와 EXAONE으로 코드베이스 위키를 만듭니다.
 ---
 
-OpenWiki는 코드베이스를 조사하고 연결된 문서를 만듭니다. 여기서는 Pi에 연결한 EXAONE 모델을 사용합니다.
+OpenWiki는 코드베이스를 조사하고 연결된 문서를 만듭니다. 단독 CLI도 있지만, 이 가이드에서는 EXAONE의 권장 설정을 사용할 수 있는 Pi 연동을 안내합니다.
 
 ## <span id="prerequisites" aria-hidden="true"></span>준비하기
 

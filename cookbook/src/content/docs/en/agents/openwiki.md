@@ -3,7 +3,7 @@ title: OpenWiki
 description: Create a codebase wiki with Pi and EXAONE.
 ---
 
-OpenWiki explores a codebase and creates linked documentation. This guide uses the EXAONE model configured in Pi.
+OpenWiki explores a codebase and creates linked documentation. It also has a standalone CLI; this guide uses Pi to apply the recommended EXAONE settings.
 
 ## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 

@@ -168,8 +168,8 @@ html[data-theme='light'] .astro-code span {
     display: none;
   }
 
-  header div:has(> .site-title) {
-    margin-inline-end: auto;
+  .cookbook-header-search {
+    margin-inline-start: auto;
   }
 
   header div:has(> starlight-lang-select) {

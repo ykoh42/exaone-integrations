@@ -23,15 +23,35 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 관심 있는 가이드를 선택해 연결부터 실행까지 따라 해 보세요.
 
+### <span id="coding-agents" aria-hidden="true"></span>코딩 에이전트
+
 <CardGrid>
-  <LinkCard title="Hermes Agent" description="터미널에서 일하는 AI 에이전트" href="agents/hermes/" />
   <LinkCard title="OpenCode" description="프로젝트에서 대화하며 코드 작업하기" href="agents/opencode/" />
-  <LinkCard title="OpenClaw" description="도구를 활용해 작업하는 AI 에이전트" href="agents/openclaw/" />
   <LinkCard title="Pi Coding Agent" description="확장 기능과 함께 코드 작업하기" href="agents/pi/" />
-  <LinkCard title="OpenWiki" description="Pi로 코드베이스 위키 생성하기" href="agents/openwiki/" />
   <LinkCard title="Strands Harness CLI" description="터미널에서 Strands 하네스 실행하기" href="agents/strands-harness/" />
   <LinkCard title="DeepSeek Harness" description="DeepSeek 하네스로 작업 요청하기" href="agents/deepseek-harness/" />
   <LinkCard title="Deep Agents Code" description="터미널에서 코드베이스 작업하기" href="agents/deep-agents/" />
+</CardGrid>
+
+### <span id="general-purpose-agents" aria-hidden="true"></span>범용 에이전트
+
+<CardGrid>
+  <LinkCard title="Hermes Agent" description="터미널에서 일하는 AI 에이전트" href="agents/hermes/" />
+  <LinkCard title="OpenClaw" description="도구를 활용해 작업하는 AI 에이전트" href="agents/openclaw/" />
+</CardGrid>
+
+### <span id="other-use-cases" aria-hidden="true"></span>다른 활용 사례
+
+<CardGrid>
+  <LinkCard title="OpenWiki" description="Pi로 코드베이스 위키 생성하기" href="agents/openwiki/" />
+</CardGrid>
+
+### <span id="build-agents" aria-hidden="true"></span>에이전트 직접 만들기
+
+<CardGrid>
+  <LinkCard title="Strands Agents" description="Strands로 도구를 사용하는 에이전트 만들기" href="frameworks/strands/" />
+  <LinkCard title="LangChain" description="LangChain으로 주문 조회 에이전트 만들기" href="frameworks/langchain/" />
+  <LinkCard title="LangGraph" description="그래프로 에이전트 실행 흐름 만들기" href="frameworks/langgraph/" />
 </CardGrid>
 
 [API 키, 사용 한도와 FAQ](getting-started/)

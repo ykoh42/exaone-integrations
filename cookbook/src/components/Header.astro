@@ -17,7 +17,7 @@ const localize = (value) => typeof value === 'string' ? value : value[language];
   <nav aria-label={language === 'en' ? 'Site navigation' : '사이트 탐색'} class="flex flex-1 flex-row gap-4 overflow-x-auto py-3 pr-4 pl-4 text-sm font-medium max-md:**:hidden xl:gap-6 xl:pl-6">
     {navigation.map((item) => <a class="-m-1.5 rounded-md p-1.5 text-(--sl-color-gray-3) no-underline hover:text-(--sl-color-white) focus-visible:outline-offset-0" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${localize(item.href)}`}>{localize(item.label)}</a>)}
   </nav>
-  <div class="flex md:max-w-60 md:flex-1 print:hidden"><Search /></div>
+  <div class="flex cookbook-header-search md:max-w-60 md:flex-1 print:hidden"><Search /></div>
   <div class="hidden items-center gap-2 md:flex print:hidden"><SocialIcons /><LanguageSelect /><ThemeSelect /></div>
   {hasSidebar && <div class="flex items-center gap-2 md:hidden print:hidden">
     <button type="button" data-mobile-menu aria-label={Astro.locals.t('menuButton.accessibleLabel')} aria-controls="starlight__sidebar" aria-expanded="false" class="mobile-menu-button">

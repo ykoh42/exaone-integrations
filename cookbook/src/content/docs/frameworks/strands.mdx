@@ -1,0 +1,61 @@
+---
+title: Strands Agents
+description: Strands Agents으로 EXAONE 에이전트를 만듭니다.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Strands Agents와 EXAONE으로 주문 상태를 조회하는 에이전트를 만들어 보세요. 이 예제의 주문 데이터는 테스트용이며 실제 주문 시스템에 연결되지 않습니다.
+
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
+
+Python 3.11 이상과 [EXAONE API 키](../../getting-started/)를 준비하세요. Debian이나 Ubuntu에서 가상환경 모듈이 없다면 `python3-venv`를 설치하세요. 커뮤니티에서 관리하는 `strands-exaone` 연동 패키지를 사용합니다.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install strands-exaone
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install strands-exaone
+```
+
+</TabItem>
+</Tabs>
+
+## <span id="create-the-agent" aria-hidden="true"></span>에이전트 만들기
+
+다음 코드를 `agent.py`로 저장하세요.
+
+<CodeFile path="src/samples/strands_agent.py" title="agent.py" />
+
+## <span id="run-the-agent" aria-hidden="true"></span>실행하기
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+.venv/bin/python agent.py
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\.venv\Scripts\python.exe agent.py
+```
+
+</TabItem>
+</Tabs>
+
+에이전트가 주문 조회 함수를 호출하고 결과를 바탕으로 답변합니다. 실제 서비스에 연결하려면 `lookup_order`를 직접 구현하세요.
+
+[Strands Agents 공식 안내](https://strandsagents.com/latest/documentation/docs/user-guide/quickstart/python/) · [strands-exaone 패키지](https://pypi.org/project/strands-exaone/)
