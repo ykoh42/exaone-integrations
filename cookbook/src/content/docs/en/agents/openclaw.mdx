@@ -7,7 +7,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Connect EXAONE to OpenClaw and ask the agent to work on a task.
 
-## Prerequisites
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
 Follow the [OpenClaw installation guide](https://docs.openclaw.ai/start/getting-started) and set your [EXAONE API key](../../getting-started/) in the environment.
 
@@ -28,7 +28,7 @@ iwr -useb https://openclaw.ai/install.ps1 | iex
 </TabItem>
 </Tabs>
 
-## Connect EXAONE
+## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
 
 Merge the following into `~/.openclaw/openclaw.json`. If you already have a configuration, do not overwrite the whole file. The API key is read from the environment.
 
@@ -66,7 +66,7 @@ Merge the following into `~/.openclaw/openclaw.json`. If you already have a conf
 }
 ```
 
-## Run OpenClaw
+## <span id="실행하기" aria-hidden="true"></span>Run OpenClaw
 
 Validate the configuration and ask the agent to work on a task.
 

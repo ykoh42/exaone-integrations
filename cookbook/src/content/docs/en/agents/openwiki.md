@@ -5,7 +5,7 @@ description: Create a codebase wiki with Pi and EXAONE.
 
 OpenWiki explores a codebase and creates linked documentation. This guide uses the EXAONE model configured in Pi.
 
-## Prerequisites
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
 Install Node.js 22.22 or later and [connect EXAONE to Pi](../pi/). Install OpenWiki from the Git repository you want to document.
 
@@ -15,7 +15,7 @@ pi install --local npm:openwiki
 
 `--local` installs it for the current project. With this integration, you do not need a separate global OpenWiki installation or another model provider configuration.
 
-## Create the wiki
+## <span id="위키-만들기" aria-hidden="true"></span>Create the wiki
 
 Restart Pi after installation and confirm the project trust prompt if shown. Pi must trust the project to load its locally installed OpenWiki package.
 

@@ -27,6 +27,8 @@ jobs:
       - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         with:
           path: cookbook
+      - name: Verify translated heading links
+        run: python3 cookbook/scripts/check_heading_links.py
 
   deploy:
     needs: build

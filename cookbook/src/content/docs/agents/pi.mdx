@@ -7,7 +7,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Pi에 EXAONE을 연결해 프로젝트를 탐색하고 코드 작업을 요청해 보세요.
 
-## 준비하기
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
 
 Node.js 22.19 이상과 [EXAONE API 키](../../getting-started/)가 필요합니다. [Pi 설치 안내](https://github.com/earendil-works/pi/tree/main/packages/coding-agent#readme)를 따라 설치하거나 npm을 사용하세요.
 
@@ -15,7 +15,7 @@ Node.js 22.19 이상과 [EXAONE API 키](../../getting-started/)가 필요합니
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
-## EXAONE 연결하기
+## <span id="connect-exaone" aria-hidden="true"></span>EXAONE 연결하기
 
 `~/.pi/agent/models.json`을 만들고 아래 내용을 넣으세요. 이미 파일이 있다면 기존 설정을 지우지 말고 `providers`에 `exaone` 항목을 추가하세요. API 키는 환경 변수에서 읽습니다.
 
@@ -67,7 +67,7 @@ New-Item -ItemType Directory -Force ~/.pi/agent
 }
 ```
 
-## 실행하기
+## <span id="run-pi" aria-hidden="true"></span>실행하기
 
 작업할 프로젝트 폴더에서 Pi를 실행하고, 예를 들어 프로젝트의 주요 파일을 설명해 달라고 요청하세요.
 

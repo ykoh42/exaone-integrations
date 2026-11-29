@@ -7,7 +7,7 @@ import { CodeFile } from 'starlight-theme-nova/components';
 
 Load a harness using EXAONE in Strands CLI and ask it about a project.
 
-## Prerequisites
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
 On Windows, macOS, or Linux, prepare Node.js 22.12 or later and an [EXAONE API key](../../getting-started/). Install these packages in the project directory you want to work with, or start in a separate directory:
 
@@ -15,7 +15,7 @@ On Windows, macOS, or Linux, prepare Node.js 22.12 or later and an [EXAONE API k
 npm install @strands-agents/cli @strands-agents/harness strands-exaone
 ```
 
-## Connect EXAONE
+## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
 
 Save this code as `agent.ts` in the working directory.
 
@@ -23,7 +23,7 @@ Save this code as `agent.ts` in the working directory.
 
 The retry strategy follows delays supplied by the EXAONE server, and the `read` setting avoids sending images to the text-only model.
 
-## Run the CLI
+## <span id="실행하기" aria-hidden="true"></span>Run the CLI
 
 Run this command from the same directory:
 

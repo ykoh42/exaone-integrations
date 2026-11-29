@@ -5,7 +5,7 @@ description: Pi와 EXAONE으로 코드베이스 위키를 만듭니다.
 
 OpenWiki는 코드베이스를 조사하고 연결된 문서를 만듭니다. 여기서는 Pi에 연결한 EXAONE 모델을 사용합니다.
 
-## 준비하기
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
 
 Node.js 22.22 이상을 준비하고 [Pi에 EXAONE을 연결](../pi/)하세요. 위키를 만들 Git 저장소에서 OpenWiki를 설치합니다.
 
@@ -15,7 +15,7 @@ pi install --local npm:openwiki
 
 `--local`은 현재 프로젝트에만 설치합니다. 이 경로에서는 OpenWiki를 별도로 전역 설치하거나 모델 제공자를 다시 설정할 필요가 없습니다.
 
-## 위키 만들기
+## <span id="create-the-wiki" aria-hidden="true"></span>위키 만들기
 
 설치 후 Pi를 다시 시작하고, 프로젝트를 신뢰할지 묻는 경우 확인하세요. 프로젝트별로 설치한 OpenWiki를 불러오려면 해당 프로젝트를 신뢰해야 합니다.
 

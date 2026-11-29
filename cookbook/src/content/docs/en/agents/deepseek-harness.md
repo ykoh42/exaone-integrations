@@ -5,13 +5,13 @@ description: Connect EXAONE to DeepSeek Harness.
 
 Connect EXAONE to DeepSeek Harness and run a task from your terminal.
 
-## Prerequisites
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
 You need [Node.js 24.9 or later](https://nodejs.org/en/download) and an [EXAONE API key](../../getting-started/). On Windows, use a WSL terminal.
 
 DeepSeek Harness is a developer preview and configuration can change between releases. This example uses `0.2.2-rc.5`.
 
-## Connect EXAONE
+## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
 
 Create an `exaone.dsh.yml` file in your project with the following configuration.
 
@@ -44,7 +44,7 @@ Create an `exaone.dsh.yml` file in your project with the following configuration
 
 This integration does not send a separate reasoning effort, so the API default of `max` applies.
 
-## Run the harness
+## <span id="실행하기" aria-hidden="true"></span>Run the harness
 
 In the terminal where you set the API key, change to the project directory and run the following. npm may ask for confirmation before installing the package the first time.
 

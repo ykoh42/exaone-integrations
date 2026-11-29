@@ -7,7 +7,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Connect EXAONE to Hermes Agent and ask it to work from your terminal.
 
-## Prerequisites
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
 Set your [EXAONE API key](../../getting-started/) and follow the [Hermes installation guide](https://hermes-agent.nousresearch.com/docs/getting-started/installation).
 
@@ -25,12 +25,12 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 iex (irm https://hermes-agent.nousresearch.com/install.ps1)
 ```
 
+On Windows, open a new PowerShell window after installation and set the API key again.
+
 </TabItem>
 </Tabs>
 
-On Windows, open a new PowerShell window after installation and set the API key again.
-
-## Connect EXAONE
+## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
 
 Install the EXAONE provider from the Hermes plugin catalog.
 
@@ -44,7 +44,7 @@ hermes model
 
 Select **EXAONE API Platform** and `k-exaone_v2.5`.
 
-## Reduce title-generation requests
+## <span id="제목-생성-요청-줄이기" aria-hidden="true"></span>Reduce title-generation requests
 
 Concurrent conversation and title-generation requests can lead to a 429 response. This command disables the extra model call that improves the title.
 
@@ -52,7 +52,7 @@ Concurrent conversation and title-generation requests can lead to a 429 response
 hermes config set auxiliary.title_generation.model_upgrade_enabled false
 ```
 
-## Run Hermes
+## <span id="실행하기" aria-hidden="true"></span>Run Hermes
 
 Run `hermes` in your working directory. For example, ask it to explain the project's main files and structure.
 

@@ -5,7 +5,7 @@ description: Connect EXAONE to Deep Agents Code.
 
 Connect EXAONE to Deep Agents Code and work with a codebase from your terminal.
 
-## Prerequisites
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
 On macOS or Linux, prepare [uv](https://docs.astral.sh/uv/getting-started/installation/) and an [EXAONE API key](../../getting-started/). Native Windows is not officially supported; on Windows, run this in WSL2.
 
@@ -13,7 +13,7 @@ On macOS or Linux, prepare [uv](https://docs.astral.sh/uv/getting-started/instal
 uv tool install deepagents-code --with langchain-exaone --python 3.14
 ```
 
-## Connect EXAONE
+## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
 
 If `~/.deepagents` does not exist, create it with `mkdir -p ~/.deepagents`. Add the following to `~/.deepagents/config.toml`. If the file already exists, keep your other settings.
 
@@ -24,7 +24,7 @@ api_key_env = "EXAONE_API_KEY"
 models = ["k-exaone_v2.5"]
 ```
 
-## Run the CLI
+## <span id="실행하기" aria-hidden="true"></span>Run the CLI
 
 Run this command in the project directory:
 
