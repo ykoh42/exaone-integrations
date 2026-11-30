@@ -149,7 +149,7 @@ jobs:
           core_version=$("$py" -c 'from importlib.metadata import version; print(version("langchain-core"))')
           uv pip install --python "$py" --no-deps 'langchain>=1.5,<2'
           langchain_version=$("$py" -c 'from importlib.metadata import version; print(version("langchain"))')
-          uv pip install --python "$py" "$RUNNER_TEMP"/langchain-latest-dist/*.whl "langchain-core==$core_version" "langchain==$langchain_version" 'langchain-tests==1.1.9' 'pytest>=9,<10' 'pytest-asyncio>=1,<2'
+          uv pip install --python "$py" "$RUNNER_TEMP"/langchain-latest-dist/*.whl "langchain-core==$core_version" "langchain==$langchain_version" 'langchain-tests>=1.2,<2' 'pytest>=9,<10' 'pytest-asyncio>=1,<2'
           uv pip check --python "$py"
           "$py" -m pytest packages/langchain-exaone-py/tests
           "$py" verification/model-free/roundtrip/replay-choices.py langchain
@@ -298,7 +298,7 @@ jobs:
       fail-fast: false
       matrix:
         node-version: ['22.18.0', '24', '26']
-        harness-version: ['0.1.1', '0.5.0']
+        harness-version: ['0.1.1', '0.6.0']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -373,6 +373,9 @@ jobs:
             zod: '4.5.4'
           - sdk: '1.25.0'
             harness: '0.4.0'
+            zod: '4.6.6'
+          - sdk: '1.26.0'
+            harness: '0.5.0'
             zod: '4.6.6'
           - sdk: '1'
             harness: '>=0.1.1 <1'

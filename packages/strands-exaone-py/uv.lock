@@ -2962,7 +2962,7 @@ wheels = [
 
 [[package]]
 name = "strands-agents"
-version = "1.66.0"
+version = "1.68.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "boto3" },
@@ -2979,9 +2979,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "watchdog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c7/d5/1183b37eade397f9cfbe17b0c5d2808db7b6cd4d1487eb6e58091e59d003/strands_agents-1.66.0.tar.gz", hash = "sha256:6344cee166910fc390ffd5e8afae93cfb99689fc1a9064f0dbf71b262a13d634", size = 2098351, upload-time = "2026-11-23T17:42:45.709Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3c/b1/a662d387c949a767e89fb1c61494080796d51164f84b7027dbba1d209ca0/strands_agents-1.68.0.tar.gz", hash = "sha256:fe0650d7a3b28ab88fbce8dc93af57ec293a47dbf30db8929159a2d0b22fc09a", size = 2176634, upload-time = "2026-11-27T23:37:26.057Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/73/ae/060464e060fb1e86283bd72a05c0e445b63a25b0d7b954c7a925f1936ddb/strands_agents-1.66.0-py3-none-any.whl", hash = "sha256:2d270a2bc54e5f26de17b23d776a8b9b484b55295c724659944fd50d2807dfda", size = 1055847, upload-time = "2026-11-23T17:42:43.821Z" },
+    { url = "https://files.pythonhosted.org/packages/f4/43/51e3b3cc11d15900673da0cda98b4cd3e696ab77f78c8483bb14e702b430/strands_agents-1.68.0-py3-none-any.whl", hash = "sha256:1c755ab2ed2fcb0aa3b3624b9c20be3883e414ad952b4bcab8ecb3fd8dcd4be6", size = 1095978, upload-time = "2026-11-27T23:37:24.312Z" },
 ]
 
 [package.optional-dependencies]
@@ -2992,7 +2992,7 @@ otel = [
 
 [[package]]
 name = "strands-exaone"
-version = "0.2.3"
+version = "0.2.4"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
@@ -3036,7 +3036,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "strands-harness"
-version = "0.5.0"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anthropic", extra = ["bedrock"] },
@@ -3046,9 +3046,9 @@ dependencies = [
     { name = "pydantic-monty" },
     { name = "strands-agents", extra = ["otel"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/01/6f/bc7dff5443a72f5a6dd62640a2ecda189aa3e6ae1b8927796d605ec3591d/strands_harness-0.5.0.tar.gz", hash = "sha256:02b34d54255eb27a443303c80b45f2362750b04e45028cb69726862478faeae0", size = 181313, upload-time = "2026-11-23T17:43:00.017Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/05/9c/bca41cea821807b27a28af74c02248183fcaab656cde3b66819f0ac4a64e/strands_harness-0.6.0.tar.gz", hash = "sha256:3d3dcbf0db0c6f7f4019587c9bea382a2c53d8b23d4d6bd91412fbeeef611ca2", size = 160674, upload-time = "2026-11-27T22:18:46.487Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/fc/2c86a3c62b918b40f0f1d627ae6471c81c7cd3e06e630029000e722d37fb/strands_harness-0.5.0-py3-none-any.whl", hash = "sha256:d97fb0bc0b4384db99841b788dbcddcf238f611b70007cfacfe72ccc4cf2a1a3", size = 99056, upload-time = "2026-11-23T17:42:58.816Z" },
+    { url = "https://files.pythonhosted.org/packages/57/2c/a4ac3fb523d0939e4f690dda70c7fadeeba77446683197e4197704ed9505/strands_harness-0.6.0-py3-none-any.whl", hash = "sha256:4e54b5dc19cfbd6576925f2c6089189f93fab29e3ac082768f080c66f7772ce9", size = 90744, upload-time = "2026-11-27T22:18:45.16Z" },
 ]
 
 [[package]]

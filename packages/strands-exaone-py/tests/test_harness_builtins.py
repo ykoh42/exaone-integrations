@@ -45,12 +45,22 @@ async def test_harness_builtin_tools_with_synthetic_responses(tmp_path: Any) -> 
         }
         return response(events(chunk({"reasoning_content": f"step {index}"}), chunk(call), chunk(finish="tool_calls")))
 
+    try:
+        from strands.vended_plugins.todos import Todos
+    except ModuleNotFoundError as exc:
+        if exc.name != "strands.vended_plugins.todos":
+            raise
+        # Older supported SDKs expose todos through the harness instead.
+        todo_options: dict[str, Any] = {"builtin_plugins": ["todos"]}
+    else:
+        todo_options = {"builtin_plugins": [], "plugins": [Todos()]}
+
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         model = ExaoneModel(api_key="test-only-key", http_client=client)
         agent = create_harness(
             model=model,
             builtin_tools=["read", "write", "edit", "shell", "programmatic_tool_caller"],
-            builtin_plugins=["todos"],
+            **todo_options,
             session=False,
             memory=False,
             skills=False,

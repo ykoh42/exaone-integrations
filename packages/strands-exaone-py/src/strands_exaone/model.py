@@ -24,8 +24,7 @@ from urllib.parse import urlsplit
 import httpx
 import truststore
 from pydantic import BaseModel, ValidationError
-from strands.models import ModelCapabilities, ModelInfo, ModelLimits
-from strands.models.model import Model
+from strands.models import Model, ModelCapabilities, ModelInfo, ModelLimits
 from strands.types.content import Messages, SystemContentBlock
 from strands.types.event_loop import Usage
 from strands.types.exceptions import ContextWindowOverflowException, ModelThrottledException
