@@ -1,0 +1,59 @@
+---
+title: OpenAI Agents SDK
+description: OpenAI Agents SDK로 문의 상태를 조회하는 EXAONE 에이전트를 만듭니다.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { CodeFile } from 'starlight-theme-nova/components';
+
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
+
+Python 3.10 이상을 준비하고 실행할 터미널에 [EXAONE API 키](../../getting-started/)를 설정하세요. Debian이나 Ubuntu에서 `venv` 모듈이 없다면 `python3-venv` 패키지를 설치하세요.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install 'openai-agents==0.26.1'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install 'openai-agents==0.26.1'
+```
+
+</TabItem>
+</Tabs>
+
+## <span id="create-the-agent" aria-hidden="true"></span>에이전트 만들기
+
+아래 예제를 `support_agent.py`로 저장하세요. EXAONE을 Chat Completions 모델로 연결하고, SDK의 설정으로 이 모델이 생성한 이전 reasoning을 다시 보냅니다.
+
+<CodeFile path="src/samples/openai_agents.py" title="support_agent.py" />
+
+## <span id="run-the-agent" aria-hidden="true"></span>실행하기
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+.venv/bin/python support_agent.py
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\.venv\Scripts\python.exe support_agent.py
+```
+
+</TabItem>
+</Tabs>
+
+첫 질문은 예제 문의 T-104의 상태를 조회합니다. 다음 질문은 같은 문의의 업데이트 일정을 이전 대화에서 찾아 답합니다.
+
+[OpenAI Agents SDK 모델 설정](https://openai.github.io/openai-agents-python/ko/models/)

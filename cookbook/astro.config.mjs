@@ -60,6 +60,7 @@ export default defineConfig({
               { slug: 'frameworks/langchain' },
               { slug: 'frameworks/deep-agents' },
               { slug: 'frameworks/langgraph' },
+              { slug: 'frameworks/openai-agents-sdk' },
               { slug: 'frameworks/pi-agent-core' },
               { slug: 'frameworks/pi-durable' },
               { slug: 'frameworks/google-adk' },

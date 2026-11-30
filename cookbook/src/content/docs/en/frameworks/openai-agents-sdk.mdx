@@ -1,0 +1,59 @@
+---
+title: OpenAI Agents SDK
+description: Build a support ticket agent with EXAONE and the OpenAI Agents SDK.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { CodeFile } from 'starlight-theme-nova/components';
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Prepare Python 3.10 or later and set your [EXAONE API key](../../getting-started/) in your terminal. On Debian or Ubuntu, install `python3-venv` if the `venv` module is unavailable.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install 'openai-agents==0.26.1'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install 'openai-agents==0.26.1'
+```
+
+</TabItem>
+</Tabs>
+
+## <span id="에이전트-만들기" aria-hidden="true"></span>Create the agent
+
+Save the example as `support_agent.py`. It connects EXAONE as a Chat Completions model and uses the SDK to replay reasoning from earlier responses by that model.
+
+<CodeFile path="src/samples/openai_agents.py" title="support_agent.py" />
+
+## <span id="실행하기" aria-hidden="true"></span>Run the agent
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+.venv/bin/python support_agent.py
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\.venv\Scripts\python.exe support_agent.py
+```
+
+</TabItem>
+</Tabs>
+
+The first question looks up sample ticket T-104. The follow-up uses the conversation to answer when the same ticket will be updated.
+
+[OpenAI Agents SDK model configuration](https://openai.github.io/openai-agents-python/models/)
