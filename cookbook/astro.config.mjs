@@ -42,7 +42,9 @@ export default defineConfig({
         { label: '에이전트 직접 만들기', translations: { en: 'Build agents' }, items: [
           { slug: 'agents/strands-harness' },
           { slug: 'frameworks/strands' },
+          { slug: 'frameworks/strands-harness' },
           { slug: 'frameworks/langchain' },
+          { slug: 'frameworks/deep-agents' },
           { slug: 'frameworks/langgraph' },
           { slug: 'frameworks/pi-agent-core' },
           { slug: 'frameworks/pi-durable' },

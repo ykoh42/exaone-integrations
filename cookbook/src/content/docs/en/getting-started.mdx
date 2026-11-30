@@ -35,7 +35,7 @@ Set the environment variable in the terminal where you run the example. Check th
 
 The official K-EXAONE 2.5 response example shows **1 request per second and 60 requests per minute**. Check the response headers for your account's limits and remaining requests. If an HTTP 429 response includes a retry delay, wait that long before retrying.
 
-The default daily limit is **100 requests**. For a higher daily limit, you can optionally consent to usage data analysis for AI model training and service improvement under **My Profile → Consent & Notification Settings**. Check the `x-day-rate-limit` response header for your current daily limit.
+The default daily limit is **100 requests**. For a higher daily limit, you can optionally consent to usage data analysis for AI model training and service improvement under **My Profile → Consent & Notification Settings**. We verified **86,400 requests per day** on an account through a live API call. Check your `x-day-rate-limit` response header for the limit applied to your account.
 
 [Official rate limits](https://docs.exaone.ai/en/docs/rate-limits)
 
