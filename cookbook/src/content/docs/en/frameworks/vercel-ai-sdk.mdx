@@ -1,0 +1,41 @@
+---
+title: Vercel AI SDK
+description: Build a streaming EXAONE chat with Vercel AI SDK and Next.js.
+---
+
+import { CodeFile } from 'starlight-theme-nova/components';
+
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Prepare Node.js 22 or later and an [EXAONE API key](../../getting-started/). Create a Next.js project and install the AI SDK packages.
+
+```bash
+npx create-next-app@16.4.6 exaone-chat --ts --app --empty --no-src-dir --no-tailwind --use-npm --yes
+cd exaone-chat
+npm install ai@7.0.185 @ai-sdk/react@4.0.190 @ai-sdk/openai-compatible@3.0.97 zod@4.6.7
+```
+
+## <span id="에이전트-만들기" aria-hidden="true"></span>Create the agent
+
+Add your key to `.env.local` in the project root. The server reads this file when it starts.
+
+```dotenv
+EXAONE_API_KEY=your-api-key
+```
+
+Create `app/api/chat/route.ts` and replace `app/page.tsx` with the files below. The server runs a lookup tool against sample order data and streams the answer.
+
+<CodeFile path="src/samples/ai_sdk_chat_route.ts" title="app/api/chat/route.ts" />
+
+<CodeFile path="src/samples/ai_sdk_chat_page.tsx" title="app/page.tsx" />
+
+## <span id="실행하기" aria-hidden="true"></span>Run the agent
+
+```bash
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open [127.0.0.1:3000](http://127.0.0.1:3000). Ask “What is the status of order A-123?” and then “What is its delivery method?” The chat reuses conversation history and reasoning within the same browser tab.
+
+[AI SDK agent guide](https://ai-sdk.dev/docs/agents/building-agents)

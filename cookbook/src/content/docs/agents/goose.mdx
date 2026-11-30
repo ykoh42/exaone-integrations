@@ -1,0 +1,67 @@
+---
+title: goose
+description: goose CLI에 EXAONE을 연결해 프로젝트의 파일 구조를 살펴봅니다.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
+
+[공식 안내](https://goose-docs.ai/docs/getting-started/installation)를 따라 goose CLI를 설치하고, 실행할 터미널에 [EXAONE API 키](../../getting-started/)를 설정하세요. 설치 스크립트에서 모델 설정을 건너뛰고 아래에서 EXAONE을 등록하세요.
+
+## <span id="connect-exaone" aria-hidden="true"></span>EXAONE 연결하기
+
+다음 위치에 `custom_exaone.json`을 만드세요.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+`~/.config/goose/custom_providers/custom_exaone.json`
+
+</TabItem>
+<TabItem label="Windows">
+
+`%APPDATA%\Block\goose\config\custom_providers\custom_exaone.json`
+
+</TabItem>
+</Tabs>
+
+```json
+{
+  "name": "custom_exaone",
+  "display_name": "EXAONE",
+  "engine": "openai",
+  "base_url": "https://api.exaone.ai/v1/chat/completions",
+  "api_key_env": "EXAONE_API_KEY",
+  "requires_auth": true,
+  "supports_streaming": true,
+  "preserves_thinking": true,
+  "models": [{
+    "name": "k-exaone_v2.5",
+    "context_limit": 524288,
+    "reasoning": true,
+    "request_params": {
+      "reasoning_effort": "max",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "chat_template_kwargs": {"preserve_thinking": true}
+    }
+  }]
+}
+```
+
+`custom_providers` 폴더의 상위 디렉터리에 있는 `config.yaml`에 아래 값을 추가하세요. 자동 제목 생성이 작업과 별도로 API를 호출하는 것을 막습니다.
+
+```yaml
+GOOSE_DISABLE_SESSION_NAMING: true
+```
+
+## <span id="run-goose" aria-hidden="true"></span>실행하기
+
+작업할 프로젝트 폴더에서 실행하세요.
+
+```bash
+goose run --provider custom_exaone --model k-exaone_v2.5 --with-builtin developer --text "tree 도구로 프로젝트의 파일 목록을 확인하고 구조를 간단히 설명해 줘."
+```
+
+이 설정은 goose CLI 1.61.1에서 확인했습니다. [goose 모델 설정](https://goose-docs.ai/docs/getting-started/providers#configure-custom-provider)

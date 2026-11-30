@@ -35,6 +35,8 @@ export default defineConfig({
           { slug: 'agents/pi' },
           { slug: 'agents/deepseek-harness' },
           { slug: 'agents/deep-agents' },
+          { slug: 'agents/goose' },
+          { slug: 'agents/kilo' },
         ] },
         { label: '다른 활용 사례', translations: { en: 'Other use cases' }, items: [
           { slug: 'agents/openwiki' },
@@ -58,6 +60,8 @@ export default defineConfig({
           { slug: 'frameworks/pi-durable' },
           { slug: 'frameworks/google-adk' },
           { slug: 'frameworks/spring-ai' },
+          { slug: 'frameworks/vercel-ai-sdk' },
+          { slug: 'frameworks/pydantic-ai' },
         ] },
       ],
     }),

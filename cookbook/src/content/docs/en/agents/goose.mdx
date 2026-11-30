@@ -1,0 +1,67 @@
+---
+title: goose
+description: Connect EXAONE to the goose CLI and explore a project’s file structure.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+[Install the goose CLI](https://goose-docs.ai/docs/getting-started/installation) and set your [EXAONE API key](../../getting-started/) in the terminal you will use. If you use the install script, skip its model setup and register EXAONE below.
+
+## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
+
+Create `custom_exaone.json` at the following location.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+`~/.config/goose/custom_providers/custom_exaone.json`
+
+</TabItem>
+<TabItem label="Windows">
+
+`%APPDATA%\Block\goose\config\custom_providers\custom_exaone.json`
+
+</TabItem>
+</Tabs>
+
+```json
+{
+  "name": "custom_exaone",
+  "display_name": "EXAONE",
+  "engine": "openai",
+  "base_url": "https://api.exaone.ai/v1/chat/completions",
+  "api_key_env": "EXAONE_API_KEY",
+  "requires_auth": true,
+  "supports_streaming": true,
+  "preserves_thinking": true,
+  "models": [{
+    "name": "k-exaone_v2.5",
+    "context_limit": 524288,
+    "reasoning": true,
+    "request_params": {
+      "reasoning_effort": "max",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "chat_template_kwargs": {"preserve_thinking": true}
+    }
+  }]
+}
+```
+
+Add the following setting to `config.yaml` in the parent directory of `custom_providers`. This disables the separate API call for automatic session titles.
+
+```yaml
+GOOSE_DISABLE_SESSION_NAMING: true
+```
+
+## <span id="실행하기" aria-hidden="true"></span>Run goose
+
+Run this command from your project directory.
+
+```bash
+goose run --provider custom_exaone --model k-exaone_v2.5 --with-builtin developer --text "Use the tree tool to list the project files and summarize its structure."
+```
+
+This configuration was tested with goose CLI 1.61.1. [goose provider configuration](https://goose-docs.ai/docs/getting-started/providers#configure-custom-provider)

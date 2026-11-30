@@ -1,0 +1,41 @@
+---
+title: Vercel AI SDK
+description: Vercel AI SDK와 Next.js로 EXAONE 웹 채팅을 만듭니다.
+---
+
+import { CodeFile } from 'starlight-theme-nova/components';
+
+
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
+
+Node.js 22 이상과 [EXAONE API 키](../../getting-started/)를 준비하세요. Next.js 프로젝트를 만들고 AI SDK 패키지를 설치합니다.
+
+```bash
+npx create-next-app@16.4.6 exaone-chat --ts --app --empty --no-src-dir --no-tailwind --use-npm --yes
+cd exaone-chat
+npm install ai@7.0.185 @ai-sdk/react@4.0.190 @ai-sdk/openai-compatible@3.0.97 zod@4.6.7
+```
+
+## <span id="create-the-agent" aria-hidden="true"></span>에이전트 만들기
+
+프로젝트 루트의 `.env.local`에 API 키를 넣으세요. 서버가 시작할 때 이 파일을 읽습니다.
+
+```dotenv
+EXAONE_API_KEY=your-api-key
+```
+
+아래 예제로 `app/api/chat/route.ts`를 만들고 `app/page.tsx`를 바꾸세요. 서버가 예제 주문을 조회하고 답변을 스트리밍합니다.
+
+<CodeFile path="src/samples/ai_sdk_chat_route.ts" title="app/api/chat/route.ts" />
+
+<CodeFile path="src/samples/ai_sdk_chat_page.tsx" title="app/page.tsx" />
+
+## <span id="run-the-agent" aria-hidden="true"></span>실행하기
+
+```bash
+npm run dev -- --hostname 127.0.0.1
+```
+
+[127.0.0.1:3000](http://127.0.0.1:3000)을 열고 “A-123 주문 상태 알려줘”를 보낸 뒤 “배송 방식은 뭐야?”라고 물어보세요. 같은 브라우저 탭에서는 이전 대화와 reasoning을 다음 요청에도 사용합니다.
+
+[AI SDK의 에이전트 가이드](https://ai-sdk.dev/docs/agents/building-agents)

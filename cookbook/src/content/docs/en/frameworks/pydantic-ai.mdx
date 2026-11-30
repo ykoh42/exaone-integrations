@@ -1,0 +1,60 @@
+---
+title: Pydantic AI
+description: Build a Python agent with EXAONE and a typed order lookup tool.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { CodeFile } from 'starlight-theme-nova/components';
+
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Prepare Python 3.11 or later and set your [EXAONE API key](../../getting-started/) in the terminal you will use. On Debian or Ubuntu, install `python3-venv` if the venv module is unavailable.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install 'pydantic-ai-slim[openai]==2.77.0'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install 'pydantic-ai-slim[openai]==2.77.0'
+```
+
+</TabItem>
+</Tabs>
+
+## <span id="에이전트-만들기" aria-hidden="true"></span>Create the agent
+
+Save this example as `agent.py`. It uses a typed Python function to look up sample order data.
+
+<CodeFile path="src/samples/pydantic_ai_agent.py" title="agent.py" />
+
+## <span id="실행하기" aria-hidden="true"></span>Run the agent
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+.venv/bin/python agent.py
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\.venv\Scripts\python.exe agent.py
+```
+
+</TabItem>
+</Tabs>
+
+The first question looks up order A-123. The follow-up uses that turn’s message history to answer a question about delivery.
+
+[Pydantic AI model configuration](https://pydantic.dev/docs/ai/models/compatible-apis/#other-endpoints)
