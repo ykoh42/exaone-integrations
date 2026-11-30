@@ -7,10 +7,11 @@ Connect EXAONE to Deep Agents Code and work with a codebase from your terminal.
 
 ## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
-On macOS or Linux, prepare [uv](https://docs.astral.sh/uv/getting-started/installation/) and an [EXAONE API key](../../getting-started/). Native Windows is not officially supported; on Windows, run this in WSL2.
+Set your [EXAONE API key](../../getting-started/) and install Deep Agents Code. On Windows, run the commands in WSL2.
 
 ```bash
-uv tool install deepagents-code --with langchain-exaone --python 3.14
+curl -LsSf https://langch.in/dcode | bash
+dcode --install langchain-exaone --package
 ```
 
 ## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE

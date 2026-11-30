@@ -10,14 +10,14 @@ Use Google ADK and its LiteLLM connector to build an order-status agent with EXA
 
 ## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
-Prepare Python 3.11 or later and an [EXAONE API key](../../getting-started/). This example uses Google ADK 2.15.1.
+Prepare Python 3.11–3.14 and an [EXAONE API key](../../getting-started/). On Debian or Ubuntu, install `python3-venv` if the venv module is unavailable.
 
 <Tabs syncKey="os">
 <TabItem label="macOS / Linux / WSL">
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install 'google-adk[extensions,mcp]==2.15.1'
+.venv/bin/python -m pip install 'google-adk[mcp]==2.15.1' 'litellm==1.106.2'
 ```
 
 </TabItem>
@@ -25,7 +25,7 @@ python3 -m venv .venv
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install 'google-adk[extensions,mcp]==2.15.1'
+.\.venv\Scripts\python.exe -m pip install 'google-adk[mcp]==2.15.1' 'litellm==1.106.2'
 ```
 
 </TabItem>
@@ -50,12 +50,13 @@ Save the example as `agent.py`.
 <TabItem label="Windows">
 
 ```powershell
+$env:PYTHONUTF8 = '1'
 .\.venv\Scripts\python.exe agent.py
 ```
 
 </TabItem>
 </Tabs>
 
-The agent runs the order lookup function and uses the result to answer. The example uses test data.
+The agent runs the order lookup function and uses the result to answer. This example uses test data and ADK’s `run_debug()` helper for local testing.
 
-[Google ADK model connectors](https://adk.dev/agents/models/)
+[Google ADK model connectors](https://adk.dev/agents/models/litellm/)

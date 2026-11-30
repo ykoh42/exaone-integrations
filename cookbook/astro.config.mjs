@@ -26,14 +26,18 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       sidebar: [
         { slug: 'getting-started' },
-        { label: '연결 가이드', translations: { en: 'Connection guides' }, items: [
+        { label: '범용 에이전트', translations: { en: 'General-purpose agents' }, items: [
           { slug: 'agents/hermes' },
-          { slug: 'agents/opencode' },
           { slug: 'agents/openclaw' },
+        ] },
+        { label: '코딩 에이전트', translations: { en: 'Coding agents' }, items: [
+          { slug: 'agents/opencode' },
           { slug: 'agents/pi' },
-          { slug: 'agents/openwiki' },
           { slug: 'agents/deepseek-harness' },
           { slug: 'agents/deep-agents' },
+        ] },
+        { label: '다른 활용 사례', translations: { en: 'Other use cases' }, items: [
+          { slug: 'agents/openwiki' },
         ] },
         { label: '에이전트 직접 만들기', translations: { en: 'Build agents' }, items: [
           { slug: 'agents/strands-harness' },

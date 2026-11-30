@@ -14,7 +14,4 @@ agent = Agent(
     retry_strategy=ExaoneRetryStrategy(),
     callback_handler=None,
 )
-result = agent("Look up the status of order A-123.")
-for block in result.message["content"]:
-    if "text" in block:
-        print(block["text"])
+print(agent("Look up the status of order A-123."))

@@ -11,21 +11,26 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
-public class Application {
+public class OrderAgentApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
+        SpringApplication.run(OrderAgentApplication.class, args);
     }
 
     @Bean
-    ApplicationRunner run(ChatClient.Builder builder) {
-        var options = OpenAiChatOptions.builder()
-            .extraBody(Map.of("chat_template_kwargs", Map.of("preserve_thinking", true)));
-        var client = builder.build();
-        return args -> System.out.println(client.prompt()
-            .options(options)
-            .tools(new OrderTools())
-            .user("Look up the status of order A-123 using the lookupOrder tool.")
+    ChatClient orderAgent(ChatClient.Builder builder) {
+        return builder
+            .defaultOptions(OpenAiChatOptions.builder()
+                .extraBody(Map.of("chat_template_kwargs", Map.of("preserve_thinking", true))))
+            .defaultSystem("You help customers check their order status. Use the order lookup tool for each order.")
+            .defaultTools(new OrderTools())
+            .build();
+    }
+
+    @Bean
+    ApplicationRunner run(ChatClient orderAgent) {
+        return args -> System.out.println(orderAgent.prompt()
+            .user("What is the status of order A-123?")
             .call()
             .content());
     }

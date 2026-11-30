@@ -28,6 +28,34 @@ const localize = (value) => typeof value === 'string' ? value : value[language];
 <span class="copy-announcer" role="status" aria-live="polite" aria-atomic="true"></span>
 
 <script>
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const englishHome = base + 'en/';
+  const localeKey = 'exaone-cookbook-locale';
+
+  document.addEventListener('change', (event) => {
+    const select = event.target;
+    if (!(select instanceof HTMLSelectElement) || !select.closest('starlight-lang-select')) return;
+    const pathname = new URL(select.value, location.href).pathname;
+    try {
+      localStorage.setItem(localeKey, pathname.startsWith(englishHome) ? 'en' : 'ko');
+    } catch {
+      // The language picker still navigates when storage is unavailable.
+    }
+  }, { capture: true });
+
+  if (location.pathname === base) {
+    const preferredLanguage = navigator.languages
+      .map((language) => language.toLowerCase().split('-')[0])
+      .find((language) => language === 'ko' || language === 'en');
+    let locale = preferredLanguage;
+    try {
+      locale = localStorage.getItem(localeKey) || preferredLanguage;
+    } catch {
+      // Respect the browser language if the user has disabled storage.
+    }
+    if (locale === 'en') location.replace(englishHome + location.search + location.hash);
+  }
+
   // Retain Nova's code blocks while using a native button with accurate clipboard feedback.
   void customElements.whenDefined('nova-code-copy-button').then(() => {
     const korean = document.documentElement.lang === 'ko';

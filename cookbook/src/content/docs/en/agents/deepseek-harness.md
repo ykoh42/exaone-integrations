@@ -20,6 +20,8 @@ Create an `exaone.dsh.yml` file in your project with the following configuration
   config:
     provider: exaone
     model: k-exaone_v2.5
+- id: session-title-llm
+  disabled: true
 - id: llm-pi-ai
   config:
     providers:
@@ -42,7 +44,7 @@ Create an `exaone.dsh.yml` file in your project with the following configuration
               max: max
 ```
 
-This integration does not send a separate reasoning effort, so the API default of `max` applies.
+The recipe disables a separate model call for the session title, which can overlap with the main request.
 
 ## <span id="실행하기" aria-hidden="true"></span>Run the harness
 

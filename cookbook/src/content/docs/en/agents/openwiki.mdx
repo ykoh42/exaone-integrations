@@ -79,8 +79,6 @@ Initialize this repository's OpenWiki from the current source and tests.
 
 OpenWiki explores the repository and creates documentation in `openwiki/`. This can involve multiple model calls. Code may be sent to the model, so use a repository you can share and review the generated pages and their sources.
 
-If the run is interrupted, for example by a `429` response, restart Pi in the same repository and ask it to resume the OpenWiki run.
-
 </TabItem>
 <TabItem label="OpenClaw">
 
@@ -94,5 +92,7 @@ Review the generated wiki in `openwiki/`. Use a repository whose sources you can
 
 </TabItem>
 </Tabs>
+
+Run one EXAONE task at a time with the same API key. If a 429 interrupts the run, follow any retry delay from the server. If the agent has exited, restart it in the same repository, then ask it to resume. [API usage limits](../../getting-started/#2-usage-limits)
 
 [OpenWiki quickstart](https://docs.langchain.com/oss/openwiki/quickstart) · [OpenClaw MCP configuration](https://docs.openclaw.ai/tools/mcp)

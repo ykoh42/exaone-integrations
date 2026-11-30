@@ -4,8 +4,8 @@ import { Icon } from '@astrojs/starlight/components';
 const isKorean = Astro.locals.starlightRoute.locale !== 'en';
 ---
 
-<div class="size-8 overflow-visible">
-  <Toggle aria-label={isKorean ? '어두운 테마' : 'Dark theme'} aria-pressed="false" class="cookbook-theme-toggle flex size-8 rounded-md p-2 text-(--sl-color-text) transition hover:bg-gray-400/30 focus-visible:outline-offset-1 active:scale-90">
+<div class="cookbook-theme-control size-8 shrink-0">
+  <Toggle aria-label={isKorean ? '어두운 테마' : 'Dark theme'} aria-pressed="false" class="cookbook-theme-toggle size-8 rounded-md p-2 text-(--sl-color-text) transition hover:bg-gray-400/30 focus-visible:outline-offset-1 active:scale-90">
     <Fragment slot="icon-light"><Icon name="sun" /></Fragment>
     <Fragment slot="icon-dark"><Icon name="moon" /></Fragment>
   </Toggle>

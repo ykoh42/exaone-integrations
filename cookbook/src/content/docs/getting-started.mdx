@@ -31,14 +31,17 @@ Windows에서 WSL로 실행한다면 WSL 터미널에서 macOS / Linux / WSL 탭
 
 환경 변수는 실행할 터미널에 설정하세요. `.env` 파일을 읽는지는 각 프로그램의 안내를 확인하세요. API 호출에는 사용량이 발생합니다.
 
-## <span id="usage-limits-and-faq" aria-hidden="true"></span>사용 한도와 FAQ
+## <span id="2-usage-limits" aria-hidden="true"></span><span id="사용-한도와-faq" aria-hidden="true"></span><span id="usage-limits-and-faq" aria-hidden="true"></span>2. 사용 한도
 
-호출 한도를 넘으면 `429` 오류가 발생할 수 있습니다. 실제 한도와 남은 횟수는 응답 헤더에서 확인할 수 있습니다.
+K-EXAONE 2.5의 공식 응답 예시는 **초당 1회, 분당 60회**입니다. 현재 계정의 한도와 남은 횟수는 응답 헤더에서 확인하세요. HTTP 429 응답에 대기 시간이 표시되면 그 시간만큼 기다린 뒤 다시 요청하세요.
 
-일일 호출 한도를 늘리려면 EXAONE 플랫폼의 **마이 프로필 → 동의 및 알림 관리**에서 AI 모델 학습과 서비스 개선을 위한 이용 기록 분석에 선택적으로 동의할 수 있습니다. 동의하지 않아도 API를 사용할 수 있습니다. 이 설정이 초당이나 분당 한도를 늘린다고 안내되지는 않습니다.
+기본 일일 한도는 **100회**입니다. 일일 한도를 늘리려면 EXAONE 플랫폼의 **마이 프로필 → 동의 및 알림 관리**에서 AI 모델 학습과 서비스 개선을 위한 이용 기록 분석에 선택적으로 동의할 수 있습니다. 현재 일일 한도는 응답의 `x-day-rate-limit`에서 확인하세요.
 
-- [공식 사용 한도 안내](https://docs.exaone.ai/ko/docs/rate-limits)
-- [EXAONE API 자주 묻는 질문](https://docs.exaone.ai/ko/terms/faq)
+[공식 사용 한도 안내](https://docs.exaone.ai/ko/docs/rate-limits)
+
+## FAQ
+
+[EXAONE API 자주 묻는 질문](https://docs.exaone.ai/ko/terms/faq)
 
 각 예제는 필요한 라이브러리의 설치부터 실행까지 안내합니다. 기본 모델은 호스팅된 K-EXAONE 2.5입니다.
 

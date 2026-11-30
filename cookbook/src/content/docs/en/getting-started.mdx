@@ -31,14 +31,17 @@ If you run an agent in WSL on Windows, use the macOS / Linux / WSL command insid
 
 Set the environment variable in the terminal where you run the example. Check the relevant program's documentation for `.env` support. API calls consume your account quota.
 
-## <span id="사용-한도와-faq" aria-hidden="true"></span>Usage limits and FAQ
+## <span id="2-사용-한도" aria-hidden="true"></span><span id="사용-한도와-faq" aria-hidden="true"></span><span id="usage-limits-and-faq" aria-hidden="true"></span>2. Usage limits
 
-Exceeding a rate limit can result in a `429` error. Check the response headers for your actual limits and remaining requests.
+The official K-EXAONE 2.5 response example shows **1 request per second and 60 requests per minute**. Check the response headers for your account's limits and remaining requests. If an HTTP 429 response includes a retry delay, wait that long before retrying.
 
-For a higher daily limit, you can optionally consent to usage data analysis for AI model training and service improvement under **My Profile → Consent & Notification Settings** on the EXAONE platform. The API remains available if you do not opt in. The documentation does not state that this increases per-second or per-minute limits.
+The default daily limit is **100 requests**. For a higher daily limit, you can optionally consent to usage data analysis for AI model training and service improvement under **My Profile → Consent & Notification Settings**. Check the `x-day-rate-limit` response header for your current daily limit.
 
-- [Official rate limits](https://docs.exaone.ai/en/docs/rate-limits)
-- [EXAONE API FAQ](https://docs.exaone.ai/en/terms/faq)
+[Official rate limits](https://docs.exaone.ai/en/docs/rate-limits)
+
+## FAQ
+
+[EXAONE API FAQ](https://docs.exaone.ai/en/terms/faq)
 
 Each example covers installation and execution. The default model is hosted K-EXAONE 2.5.
 

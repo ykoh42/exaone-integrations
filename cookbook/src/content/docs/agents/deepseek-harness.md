@@ -20,6 +20,8 @@ DeepSeek Harness는 개발자 프리뷰로, 버전 간 설정이 바뀔 수 있�
   config:
     provider: exaone
     model: k-exaone_v2.5
+- id: session-title-llm
+  disabled: true
 - id: llm-pi-ai
   config:
     providers:
@@ -42,7 +44,7 @@ DeepSeek Harness는 개발자 프리뷰로, 버전 간 설정이 바뀔 수 있�
               max: max
 ```
 
-이 경로에서는 추론 강도를 별도로 전달하지 않아 API 기본값 `max`를 사용합니다.
+이 설정은 본 요청과 겹칠 수 있는 세션 제목 생성용 모델 호출을 끕니다.
 
 ## <span id="run-the-harness" aria-hidden="true"></span>실행하기
 

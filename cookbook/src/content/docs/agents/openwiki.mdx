@@ -79,8 +79,6 @@ Pi에서 다음과 같이 요청합니다.
 
 OpenWiki가 저장소를 조사하고 `openwiki/`에 문서를 만듭니다. 이 과정에서 모델을 여러 번 호출할 수 있습니다. 코드는 모델에 전달될 수 있으므로 공유해도 되는 저장소에서 실행하고, 생성된 문서와 출처를 검토하세요.
 
-`429` 등으로 중단되면 같은 저장소에서 Pi를 다시 실행하고 진행 중인 OpenWiki 작업을 이어 달라고 요청하세요.
-
 </TabItem>
 <TabItem label="OpenClaw">
 
@@ -94,5 +92,7 @@ openclaw agent --local --agent main --thinking medium --message "OpenWiki 스킬
 
 </TabItem>
 </Tabs>
+
+같은 API 키로 EXAONE 작업을 한 번에 하나씩 실행하세요. 429로 중단되면 서버가 안내한 대기 시간을 확인하세요. 에이전트가 종료됐다면 같은 저장소에서 다시 실행한 뒤 작업을 이어 달라고 요청하세요. [API 사용 한도](../../getting-started/#2-사용-한도)
 
 [OpenWiki 공식 빠른 시작](https://docs.langchain.com/oss/openwiki/quickstart) · [OpenClaw MCP 설정](https://docs.openclaw.ai/tools/mcp)

@@ -24,12 +24,9 @@ async def main() -> None:
         generate_content_config=types.GenerateContentConfig(temperature=1.0, top_p=0.95),
         tools=[lookup_order],
     )
-    runner = InMemoryRunner(agent=agent)
-    session = await runner.session_service.create_session(app_name=runner.app_name, user_id="demo")
-    question = types.Content(role="user", parts=[types.Part(text="Look up the status of order A-123 using lookup_order.")])
-    async for event in runner.run_async(user_id="demo", session_id=session.id, new_message=question):
-        if event.is_final_response() and event.content:
-            print("".join(part.text or "" for part in event.content.parts or [] if not part.thought))
+    await InMemoryRunner(agent=agent).run_debug(
+        "Look up the status of order A-123 using lookup_order."
+    )
 
 
 if __name__ == "__main__":

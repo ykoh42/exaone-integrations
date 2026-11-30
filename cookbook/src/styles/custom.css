@@ -126,10 +126,21 @@ html[data-theme='dark'] .hero .actions > span:first-child > a:hover {
     min-height: 2.75rem;
   }
 
+  .cookbook-theme-control,
   .cookbook-theme-toggle {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
+}
+
+astro-theme-toggle.cookbook-theme-toggle {
+  display: grid;
+  place-items: center;
+}
+
+.cookbook-theme-toggle > :is(.astro-theme-toggle-icon-light, .astro-theme-toggle-icon-dark) {
+  inline-size: auto;
+  block-size: auto;
 }
 
 .mobile-menu-button:hover {
