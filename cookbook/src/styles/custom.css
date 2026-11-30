@@ -30,8 +30,10 @@
   gap: 0.375rem 1rem;
 }
 
-.hero .cookbook-api-key-link {
-  border-color: var(--sl-color-gray-3);
+@media (min-width: 48rem) {
+  .hero .cookbook-mobile-examples {
+    display: none;
+  }
 }
 
 .hero .actions > span:first-child > a {

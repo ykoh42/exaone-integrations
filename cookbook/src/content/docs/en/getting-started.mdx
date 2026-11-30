@@ -1,6 +1,9 @@
 ---
 title: Get started
 description: Prepare to run the EXAONE examples.
+next:
+  label: View examples
+  link: ../#examples
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -33,16 +36,14 @@ Set the environment variable in the terminal where you run the example. Check th
 
 ## <span id="2-사용-한도" aria-hidden="true"></span><span id="사용-한도와-faq" aria-hidden="true"></span><span id="usage-limits-and-faq" aria-hidden="true"></span>2. Usage limits
 
-The official K-EXAONE 2.5 response example shows **1 request per second and 60 requests per minute**. Check the response headers for your account's limits and remaining requests. If an HTTP 429 response includes a retry delay, wait that long before retrying.
+The default daily API limit is **100 requests**. To increase your daily limit, you can opt in to **usage data analysis for AI model training and service improvement** under **My Profile → Consent & Notification Settings** in the EXAONE API Platform.
 
-The default daily limit is **100 requests**. For a higher daily limit, you can optionally consent to usage data analysis for AI model training and service improvement under **My Profile → Consent & Notification Settings**. We verified **86,400 requests per day** on an account through a live API call. Check your `x-day-rate-limit` response header for the limit applied to your account.
+The response example in the official rate-limit reference shows **1 request per second, 60 per minute, and 86,400 per day**. Use the `x-day-rate-limit` and `x-day-rate-limit-remaining` response headers to check your account’s daily limit and remaining requests.
+
+If an HTTP 429 response includes a retry delay, wait for that delay before sending another request.
 
 [Official rate limits](https://docs.exaone.ai/en/docs/rate-limits)
 
 ## FAQ
 
 [EXAONE API FAQ](https://docs.exaone.ai/en/terms/faq)
-
-Each example covers installation and execution. The default model is hosted K-EXAONE 2.5.
-
-[Explore examples](../#examples)

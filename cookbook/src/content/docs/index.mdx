@@ -5,21 +5,19 @@ template: splash
 hero:
   tagline: K-EXAONE 2.5를 기존 에이전트에 연결하거나, 프레임워크로 직접 에이전트를 만들어 보세요.
   actions:
-    - text: 연결 가이드 보기
-      link: '#examples'
-      icon: right-arrow
-    - text: API 키 설정
+    - text: 시작하기
       link: getting-started/
-      variant: secondary
+      icon: right-arrow
+    - text: 예제 보기
+      link: '#examples'
+      variant: minimal
       attrs:
-        class: cookbook-api-key-link
+        class: cookbook-mobile-examples
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-<span id="examples"></span>
-
-## <span id="connection-guides" aria-hidden="true"></span>연결 가이드
+## <span id="examples" aria-hidden="true"></span><span id="connection-guides" aria-hidden="true"></span><span id="연결-가이드" aria-hidden="true"></span>예제
 
 ### <span id="general-purpose-agents" aria-hidden="true"></span>범용 에이전트
 
@@ -39,13 +37,13 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="Kilo Code" description="터미널에서 코드베이스에 질문하기" href="agents/kilo/" />
 </CardGrid>
 
-### <span id="other-use-cases" aria-hidden="true"></span>다른 활용 사례
+### <span id="use-cases" aria-hidden="true"></span><span id="other-use-cases" aria-hidden="true"></span><span id="다른-활용-사례" aria-hidden="true"></span>활용 사례
 
 <CardGrid>
   <LinkCard title="OpenWiki" description="Pi로 코드베이스 위키 만들기" href="agents/openwiki/" />
 </CardGrid>
 
-### <span id="build-agents" aria-hidden="true"></span>에이전트 직접 만들기
+### <span id="agent-development" aria-hidden="true"></span><span id="build-agents" aria-hidden="true"></span><span id="에이전트-직접-만들기" aria-hidden="true"></span>에이전트 개발
 
 <CardGrid>
   <LinkCard title="Strands Harness CLI" description="터미널에서 에이전트 설정하고 실행하기" href="agents/strands-harness/" />
@@ -61,5 +59,3 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="Vercel AI SDK" description="답변을 스트리밍하는 웹 채팅 만들기" href="frameworks/vercel-ai-sdk/" />
   <LinkCard title="Pydantic AI" description="타입이 있는 도구를 사용하는 Python 에이전트 만들기" href="frameworks/pydantic-ai/" />
 </CardGrid>
-
-[API 키, 사용 한도와 FAQ](getting-started/)

@@ -5,21 +5,19 @@ template: splash
 hero:
   tagline: Connect K-EXAONE 2.5 to an agent you already use, or build your own with a framework.
   actions:
-    - text: Explore guides
-      link: '#examples'
-      icon: right-arrow
-    - text: API key setup
+    - text: Get started
       link: getting-started/
-      variant: secondary
+      icon: right-arrow
+    - text: View examples
+      link: '#examples'
+      variant: minimal
       attrs:
-        class: cookbook-api-key-link
+        class: cookbook-mobile-examples
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-<span id="examples"></span>
-
-## <span id="연결-가이드" aria-hidden="true"></span>Connection guides
+## <span id="예제" aria-hidden="true"></span><span id="connection-guides" aria-hidden="true"></span><span id="연결-가이드" aria-hidden="true"></span>Examples
 
 ### <span id="범용-에이전트" aria-hidden="true"></span>General-purpose agents
 
@@ -39,13 +37,13 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="Kilo Code" description="Ask questions about a codebase from your terminal" href="agents/kilo/" />
 </CardGrid>
 
-### <span id="다른-활용-사례" aria-hidden="true"></span>Other use cases
+### <span id="활용-사례" aria-hidden="true"></span><span id="other-use-cases" aria-hidden="true"></span><span id="다른-활용-사례" aria-hidden="true"></span>Use cases
 
 <CardGrid>
   <LinkCard title="OpenWiki" description="Create a codebase wiki with Pi" href="agents/openwiki/" />
 </CardGrid>
 
-### <span id="에이전트-직접-만들기" aria-hidden="true"></span>Build agents
+### <span id="에이전트-개발" aria-hidden="true"></span><span id="build-agents" aria-hidden="true"></span><span id="에이전트-직접-만들기" aria-hidden="true"></span>Agent development
 
 <CardGrid>
   <LinkCard title="Strands Harness CLI" description="Configure and try an agent in your terminal" href="agents/strands-harness/" />
@@ -61,5 +59,3 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="Vercel AI SDK" description="Build a web chat that streams answers" href="frameworks/vercel-ai-sdk/" />
   <LinkCard title="Pydantic AI" description="Build a Python agent with a typed tool" href="frameworks/pydantic-ai/" />
 </CardGrid>
-
-[API keys, usage limits, and FAQ](getting-started/)
