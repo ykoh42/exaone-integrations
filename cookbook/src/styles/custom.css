@@ -12,13 +12,26 @@
 
 .hero {
   grid-template-columns: minmax(0, 1fr);
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .hero h1,
 .hero .tagline {
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.hero .stack {
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.hero .actions {
+  gap: 0.375rem 1rem;
+}
+
+.hero .cookbook-api-key-link {
+  border-color: var(--sl-color-gray-3);
 }
 
 .hero .actions > span:first-child > a {
@@ -37,13 +50,6 @@ html[data-theme='dark'] .hero .actions > span:first-child > a {
 
 html[data-theme='dark'] .hero .actions > span:first-child > a:hover {
   background: #d5ceff;
-}
-
-.intro-note {
-  color: var(--sl-color-accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
 }
 
 .copy-announcer {
@@ -205,6 +211,6 @@ html[data-theme='light'] .astro-code span {
   }
 
   header starlight-lang-select select {
-    padding-inline-start: 0.5rem;
+    padding-inline: 0.5rem calc(var(--sl-caret-size) + 0.25rem);
   }
 }

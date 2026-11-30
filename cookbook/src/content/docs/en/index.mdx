@@ -1,34 +1,31 @@
 ---
-title: Bring EXAONE to your workflow
-description: Learn how to connect the EXAONE API to agents and frameworks.
+title: Build with EXAONE
+description: Connect K-EXAONE 2.5 to an existing agent or build your own.
 template: splash
 hero:
-  tagline: Connect EXAONE to the agents and frameworks you already use.
+  tagline: Connect K-EXAONE 2.5 to an agent you already use, or build your own with a framework.
   actions:
     - text: Explore guides
       link: '#examples'
       icon: right-arrow
-    - text: Get an API key
+    - text: API key setup
       link: getting-started/
-      variant: minimal
+      variant: secondary
+      attrs:
+        class: cookbook-api-key-link
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-<div class="intro-note">K-EXAONE 2.5</div>
-
 <span id="examples"></span>
 
 ## <span id="연결-가이드" aria-hidden="true"></span>Connection guides
-
-Choose a guide and follow the steps to connect and run it.
 
 ### <span id="코딩-에이전트" aria-hidden="true"></span>Coding agents
 
 <CardGrid>
   <LinkCard title="OpenCode" description="Chat and work on code in your project" href="agents/opencode/" />
   <LinkCard title="Pi Coding Agent" description="Work on code with extensions" href="agents/pi/" />
-  <LinkCard title="Strands Harness CLI" description="Run the Strands harness in your terminal" href="agents/strands-harness/" />
   <LinkCard title="DeepSeek Harness" description="Run a task with DeepSeek Harness" href="agents/deepseek-harness/" />
   <LinkCard title="Deep Agents Code" description="Work on a codebase from your terminal" href="agents/deep-agents/" />
 </CardGrid>
@@ -43,15 +40,18 @@ Choose a guide and follow the steps to connect and run it.
 ### <span id="다른-활용-사례" aria-hidden="true"></span>Other use cases
 
 <CardGrid>
-  <LinkCard title="OpenWiki" description="Create a codebase wiki with Pi" href="agents/openwiki/" />
+  <LinkCard title="OpenWiki" description="Create a codebase wiki with Pi or OpenClaw" href="agents/openwiki/" />
 </CardGrid>
 
 ### <span id="에이전트-직접-만들기" aria-hidden="true"></span>Build agents
 
 <CardGrid>
-  <LinkCard title="Strands Agents" description="Build an agent with Strands and tools" href="frameworks/strands/" />
+  <LinkCard title="Strands Harness CLI" description="Configure and try an agent in your terminal" href="agents/strands-harness/" />
+  <LinkCard title="Strands Agents SDK" description="Build a Python agent with a custom tool" href="frameworks/strands/" />
   <LinkCard title="LangChain" description="Build an order-status agent with LangChain" href="frameworks/langchain/" />
   <LinkCard title="LangGraph" description="Build an agent workflow as a graph" href="frameworks/langgraph/" />
+  <LinkCard title="Google ADK" description="Build an agent with the LiteLLM connector" href="frameworks/google-adk/" />
+  <LinkCard title="Spring AI" description="Build an agent in a Spring Boot app" href="frameworks/spring-ai/" />
 </CardGrid>
 
 [API keys, usage limits, and FAQ](getting-started/)

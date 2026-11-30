@@ -1,0 +1,61 @@
+---
+title: Google ADK
+description: Google Agent Development Kit로 EXAONE 에이전트를 만듭니다.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Google ADK의 LiteLLM 커넥터로 EXAONE을 연결해 주문 상태를 조회하는 에이전트를 만들어 보세요.
+
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
+
+Python 3.11 이상과 [EXAONE API 키](../../getting-started/)를 준비하세요. 이 예제는 Google ADK 2.15.1을 사용합니다.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install 'google-adk[extensions,mcp]==2.15.1'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install 'google-adk[extensions,mcp]==2.15.1'
+```
+
+</TabItem>
+</Tabs>
+
+## <span id="create-the-agent" aria-hidden="true"></span>에이전트 만들기
+
+아래 예제를 `agent.py`로 저장하세요.
+
+<CodeFile path="src/samples/adk_agent.py" title="agent.py" />
+
+## <span id="run-the-agent" aria-hidden="true"></span>실행하기
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+.venv/bin/python agent.py
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\.venv\Scripts\python.exe agent.py
+```
+
+</TabItem>
+</Tabs>
+
+에이전트는 주문 조회 함수를 실행하고 결과를 바탕으로 답변합니다. 예제에는 테스트 데이터를 사용합니다.
+
+[Google ADK 모델 커넥터](https://adk.dev/agents/models/)

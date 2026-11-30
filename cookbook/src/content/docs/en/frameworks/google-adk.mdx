@@ -1,0 +1,61 @@
+---
+title: Google ADK
+description: Build an EXAONE agent with Google Agent Development Kit.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Use Google ADK and its LiteLLM connector to build an order-status agent with EXAONE.
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Prepare Python 3.11 or later and an [EXAONE API key](../../getting-started/). This example uses Google ADK 2.15.1.
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install 'google-adk[extensions,mcp]==2.15.1'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install 'google-adk[extensions,mcp]==2.15.1'
+```
+
+</TabItem>
+</Tabs>
+
+## <span id="에이전트-만들기" aria-hidden="true"></span>Create the agent
+
+Save the example as `agent.py`.
+
+<CodeFile path="src/samples/adk_agent.py" title="agent.py" />
+
+## <span id="실행하기" aria-hidden="true"></span>Run the agent
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+.venv/bin/python agent.py
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\.venv\Scripts\python.exe agent.py
+```
+
+</TabItem>
+</Tabs>
+
+The agent runs the order lookup function and uses the result to answer. The example uses test data.
+
+[Google ADK model connectors](https://adk.dev/agents/models/)

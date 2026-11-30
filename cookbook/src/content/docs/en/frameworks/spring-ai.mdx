@@ -1,0 +1,32 @@
+---
+title: Spring AI
+description: Build an EXAONE agent with Spring Boot and Spring AI.
+---
+
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Use Spring AI's OpenAI-compatible chat model to build an order-status agent in a Spring Boot application.
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Prepare JDK 21, [Maven](https://maven.apache.org/install.html), and an [EXAONE API key](../../getting-started/). Save this file at the project root.
+
+<CodeFile path="src/samples/spring_ai/pom.xml" title="pom.xml" />
+
+## <span id="에이전트-만들기" aria-hidden="true"></span>Create the agent
+
+Save the connection settings and application to the paths shown below.
+
+<CodeFile path="src/samples/spring_ai/application.properties" title="src/main/resources/application.properties" />
+
+<CodeFile path="src/samples/spring_ai/Application.java" title="src/main/java/example/Application.java" />
+
+## <span id="실행하기" aria-hidden="true"></span>Run the agent
+
+```bash
+mvn spring-boot:run
+```
+
+The agent runs the order lookup function and uses the result to answer. The example uses test data.
+
+[Spring AI OpenAI Chat](https://docs.spring.io/spring-ai/reference/api/chat/openai-chat.html)

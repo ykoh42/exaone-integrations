@@ -1,0 +1,32 @@
+---
+title: Spring AI
+description: Spring Boot와 Spring AI로 EXAONE 에이전트를 만듭니다.
+---
+
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Spring AI의 OpenAI 호환 채팅 모델을 통해 EXAONE을 연결하고 주문 상태를 조회하는 Spring Boot 앱을 만들어 보세요.
+
+## <span id="prerequisites" aria-hidden="true"></span>준비하기
+
+JDK 21, [Maven](https://maven.apache.org/install.html), [EXAONE API 키](../../getting-started/)를 준비하세요. 아래 파일을 프로젝트 루트에 저장합니다.
+
+<CodeFile path="src/samples/spring_ai/pom.xml" title="pom.xml" />
+
+## <span id="create-the-agent" aria-hidden="true"></span>에이전트 만들기
+
+아래 경로에 각각 연결 설정과 애플리케이션 코드를 저장하세요.
+
+<CodeFile path="src/samples/spring_ai/application.properties" title="src/main/resources/application.properties" />
+
+<CodeFile path="src/samples/spring_ai/Application.java" title="src/main/java/example/Application.java" />
+
+## <span id="run-the-agent" aria-hidden="true"></span>실행하기
+
+```bash
+mvn spring-boot:run
+```
+
+에이전트는 주문 조회 함수를 실행하고 결과를 바탕으로 답변합니다. 예제에는 테스트 데이터를 사용합니다.
+
+[Spring AI OpenAI Chat 공식 안내](https://docs.spring.io/spring-ai/reference/api/chat/openai-chat.html)

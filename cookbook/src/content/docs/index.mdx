@@ -1,34 +1,31 @@
 ---
-title: EXAONE을 다양한 환경에서 활용하세요
-description: 에이전트와 프레임워크에 EXAONE API를 연결하는 방법을 살펴보세요.
+title: EXAONE으로 에이전트 시작하기
+description: K-EXAONE 2.5를 기존 에이전트에 연결하거나 직접 에이전트를 만들어 보세요.
 template: splash
 hero:
-  tagline: 사용하고 있는 에이전트와 프레임워크에 EXAONE을 연결해 보세요.
+  tagline: K-EXAONE 2.5를 기존 에이전트에 연결하거나, 프레임워크로 직접 에이전트를 만들어 보세요.
   actions:
     - text: 연결 가이드 보기
       link: '#examples'
       icon: right-arrow
-    - text: API 키 준비하기
+    - text: API 키 설정
       link: getting-started/
-      variant: minimal
+      variant: secondary
+      attrs:
+        class: cookbook-api-key-link
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-<div class="intro-note">K-EXAONE 2.5</div>
-
 <span id="examples"></span>
 
 ## <span id="connection-guides" aria-hidden="true"></span>연결 가이드
-
-관심 있는 가이드를 선택해 연결부터 실행까지 따라 해 보세요.
 
 ### <span id="coding-agents" aria-hidden="true"></span>코딩 에이전트
 
 <CardGrid>
   <LinkCard title="OpenCode" description="프로젝트에서 대화하며 코드 작업하기" href="agents/opencode/" />
   <LinkCard title="Pi Coding Agent" description="확장 기능과 함께 코드 작업하기" href="agents/pi/" />
-  <LinkCard title="Strands Harness CLI" description="터미널에서 Strands 하네스 실행하기" href="agents/strands-harness/" />
   <LinkCard title="DeepSeek Harness" description="DeepSeek 하네스로 작업 요청하기" href="agents/deepseek-harness/" />
   <LinkCard title="Deep Agents Code" description="터미널에서 코드베이스 작업하기" href="agents/deep-agents/" />
 </CardGrid>
@@ -43,15 +40,18 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 ### <span id="other-use-cases" aria-hidden="true"></span>다른 활용 사례
 
 <CardGrid>
-  <LinkCard title="OpenWiki" description="Pi로 코드베이스 위키 생성하기" href="agents/openwiki/" />
+  <LinkCard title="OpenWiki" description="Pi 또는 OpenClaw로 코드베이스 위키 만들기" href="agents/openwiki/" />
 </CardGrid>
 
 ### <span id="build-agents" aria-hidden="true"></span>에이전트 직접 만들기
 
 <CardGrid>
-  <LinkCard title="Strands Agents" description="Strands로 도구를 사용하는 에이전트 만들기" href="frameworks/strands/" />
+  <LinkCard title="Strands Harness CLI" description="터미널에서 에이전트 설정하고 실행하기" href="agents/strands-harness/" />
+  <LinkCard title="Strands Agents SDK" description="Python으로 도구를 사용하는 에이전트 만들기" href="frameworks/strands/" />
   <LinkCard title="LangChain" description="LangChain으로 주문 조회 에이전트 만들기" href="frameworks/langchain/" />
   <LinkCard title="LangGraph" description="그래프로 에이전트 실행 흐름 만들기" href="frameworks/langgraph/" />
+  <LinkCard title="Google ADK" description="LiteLLM으로 EXAONE 에이전트 만들기" href="frameworks/google-adk/" />
+  <LinkCard title="Spring AI" description="Spring Boot 앱에서 에이전트 만들기" href="frameworks/spring-ai/" />
 </CardGrid>
 
 [API 키, 사용 한도와 FAQ](getting-started/)
