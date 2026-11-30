@@ -44,9 +44,9 @@ hermes model
 
 **EXAONE API Platform**과 `k-exaone_v2.5` 모델을 선택하세요. 추론 강도를 묻는 경우 `max`를 선택하세요.
 
-## <span id="reduce-title-generation-requests" aria-hidden="true"></span>제목 생성 요청 줄이기
+<span id="reduce-title-generation-requests" aria-hidden="true"></span><span id="제목-생성-요청-줄이기" aria-hidden="true"></span>
 
-대화와 제목 생성이 동시에 호출되어 429가 발생할 수 있습니다. 다음 명령은 제목을 개선하기 위한 추가 모델 호출을 끕니다.
+모델을 선택한 뒤 아래 명령으로 제목 개선용 호출을 꺼서 첫 대화 요청과 겹치지 않게 하세요.
 
 ```bash
 hermes config set auxiliary.title_generation.model_upgrade_enabled false

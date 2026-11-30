@@ -44,9 +44,9 @@ hermes model
 
 Select **EXAONE API Platform** and `k-exaone_v2.5`. When prompted for reasoning effort, select `max`.
 
-## <span id="제목-생성-요청-줄이기" aria-hidden="true"></span>Reduce title-generation requests
+<span id="reduce-title-generation-requests" aria-hidden="true"></span><span id="제목-생성-요청-줄이기" aria-hidden="true"></span>
 
-Concurrent conversation and title-generation requests can lead to a 429 response. This command disables the extra model call that improves the title.
+After choosing the model, run this command to skip the extra title request and avoid overlapping it with the first chat request.
 
 ```bash
 hermes config set auxiliary.title_generation.model_upgrade_enabled false
