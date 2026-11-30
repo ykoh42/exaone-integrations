@@ -44,6 +44,8 @@ export default defineConfig({
           { slug: 'frameworks/strands' },
           { slug: 'frameworks/langchain' },
           { slug: 'frameworks/langgraph' },
+          { slug: 'frameworks/pi-agent-core' },
+          { slug: 'frameworks/pi-durable' },
           { slug: 'frameworks/google-adk' },
           { slug: 'frameworks/spring-ai' },
         ] },

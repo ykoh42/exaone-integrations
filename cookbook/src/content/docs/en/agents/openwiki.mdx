@@ -1,16 +1,11 @@
 ---
 title: OpenWiki
-description: Create a codebase wiki with EXAONE and Pi or OpenClaw.
+description: Create a codebase wiki with EXAONE and Pi.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-
-Turn a codebase into a linked wiki with OpenWiki. Pi has a dedicated OpenWiki extension, and OpenClaw can use OpenWiki's MCP tools.
+Turn a codebase into a linked wiki with the OpenWiki extension for Pi.
 
 ## <span id="준비하기" aria-hidden="true"></span>Prerequisites
-
-<Tabs syncKey="openwiki-agent">
-<TabItem label="Pi">
 
 Install Node.js 22.22 or later and [connect EXAONE to Pi](../pi/). Install OpenWiki from the Git repository you want to document.
 
@@ -20,50 +15,7 @@ pi install --local npm:openwiki
 
 `--local` installs it for the current project. With this integration, you do not need a separate global OpenWiki installation or another model provider configuration.
 
-</TabItem>
-<TabItem label="OpenClaw">
-
-Set up [OpenClaw with EXAONE](../openclaw/) and install OpenWiki with Node.js 22.22 or later.
-
-```bash
-npm install -g openwiki
-npm root -g
-```
-
-In the directory printed by `npm root -g`, find `openwiki/integrations/openwiki`. Copy that folder to `skills/openwiki` inside the Git repository you want to document.
-
-Merge the configuration below into `~/.openclaw/openclaw.json`. Replace both `/path/to/repository` values with the repository's absolute path. Use forward slashes in paths on Windows.
-
-```json
-{
-  "agents": {
-    "defaults": {"workspace": "/path/to/repository"}
-  },
-  "mcp": {
-    "servers": {
-      "openwiki": {
-        "command": "openwiki",
-        "args": ["mcp"],
-        "cwd": "/path/to/repository"
-      }
-    }
-  },
-  "tools": {
-    "toolSearch": {
-      "mode": "tools",
-      "exclude": [{"source": "mcp", "name": "openwiki__*"}]
-    }
-  }
-}
-```
-
-</TabItem>
-</Tabs>
-
 ## <span id="위키-만들기" aria-hidden="true"></span>Create the wiki
-
-<Tabs syncKey="openwiki-agent">
-<TabItem label="Pi">
 
 Restart Pi after installation and confirm the project trust prompt if shown. Pi must trust the project to load its locally installed OpenWiki package.
 
@@ -79,20 +31,6 @@ Initialize this repository's OpenWiki from the current source and tests.
 
 OpenWiki explores the repository and creates documentation in `openwiki/`. This can involve multiple model calls. Code may be sent to the model, so use a repository you can share and review the generated pages and their sources.
 
-</TabItem>
-<TabItem label="OpenClaw">
-
-Run OpenClaw from the repository you want to document. If the Gateway is running under the same profile, stop it before using `--local`.
-
-```bash
-openclaw agent --local --agent main --thinking medium --message "Use the OpenWiki skill and MCP tools to initialize this repository's OpenWiki from its source and tests. Complete the run with the OpenWiki finish tool."
-```
-
-Review the generated wiki in `openwiki/`. Use a repository whose sources you can share with the model.
-
-</TabItem>
-</Tabs>
-
 Run one EXAONE task at a time with the same API key. If a 429 interrupts the run, follow any retry delay from the server. If the agent has exited, restart it in the same repository, then ask it to resume. [API usage limits](../../getting-started/#2-usage-limits)
 
-[OpenWiki quickstart](https://docs.langchain.com/oss/openwiki/quickstart) · [OpenClaw MCP configuration](https://docs.openclaw.ai/tools/mcp)
+[OpenWiki quickstart](https://docs.langchain.com/oss/openwiki/quickstart)

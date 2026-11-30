@@ -1,0 +1,38 @@
+---
+title: Pi Durable
+description: Build a persistent EXAONE agent with Pi Durable.
+---
+
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Build an order-status agent that stores the conversation in SQLite. You can reopen it and ask a follow-up in a new process.
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Prepare Node.js 22.19 or later and an [EXAONE API key](../../getting-started/). In your project directory, install the packages.
+
+```bash
+npm install @earendil-works/pi-durable@1.7.0 @earendil-works/pi-ai@1.7.0 @earendil-works/pi-schema@1.7.0 @earendil-works/chord@1.7.0
+```
+
+## <span id="에이전트-만들기" aria-hidden="true"></span>Create the agent
+
+Save both files in the same directory. The order lookup uses sample data.
+
+<CodeFile path="src/samples/pi_exaone.mts" title="exaone.mts" />
+
+<CodeFile path="src/samples/pi_durable.mts" title="pi-durable.mts" />
+
+## <span id="실행하기" aria-hidden="true"></span>Run the agent
+
+```bash
+node pi-durable.mts
+```
+
+Run the second command in the same directory to ask about the order after reopening the SQLite database.
+
+```bash
+node pi-durable.mts "What was the status of the order you just looked up?"
+```
+
+[Official Pi Durable guide](https://github.com/earendil-works/pi/blob/main/packages/durable/README.md)

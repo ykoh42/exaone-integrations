@@ -1,0 +1,32 @@
+---
+title: Pi Agent Core
+description: Build an EXAONE agent with Pi Agent Core.
+---
+
+import { CodeFile } from 'starlight-theme-nova/components';
+
+Build an order-status agent that runs a custom tool and keeps the conversation in memory.
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Prepare Node.js 22.19 or later and an [EXAONE API key](../../getting-started/). In your project directory, install the packages.
+
+```bash
+npm install @earendil-works/pi-agent-core@1.7.0 @earendil-works/pi-ai@1.7.0 @earendil-works/pi-schema@1.7.0
+```
+
+## <span id="에이전트-만들기" aria-hidden="true"></span>Create the agent
+
+Save both files in the same directory. The order lookup uses sample data.
+
+<CodeFile path="src/samples/pi_exaone.mts" title="exaone.mts" />
+
+<CodeFile path="src/samples/pi_agent.mts" title="pi-agent.mts" />
+
+## <span id="실행하기" aria-hidden="true"></span>Run the agent
+
+```bash
+node pi-agent.mts
+```
+
+[Official Pi Agent Core guide](https://github.com/earendil-works/pi/blob/main/packages/agent/README.md)
