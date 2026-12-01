@@ -37,6 +37,7 @@ export default defineConfig({
             { label: '코딩 에이전트', translations: { en: 'Coding agents' }, items: [
               { slug: 'agents/opencode' },
               { slug: 'agents/pi' },
+              { slug: 'agents/prime-agent' },
               { slug: 'agents/deepseek-harness' },
               { slug: 'agents/deep-agents' },
               { slug: 'agents/goose' },

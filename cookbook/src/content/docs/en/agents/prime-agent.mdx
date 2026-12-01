@@ -1,0 +1,96 @@
+---
+title: Prime Agent
+description: Connect EXAONE to Prime Agent and explore a codebase.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Connect EXAONE to Prime Agent and explore a project with its Python REPL.
+
+## <span id="준비하기" aria-hidden="true"></span>Prerequisites
+
+Set your [EXAONE API key](../../getting-started/) and follow the [official Prime Agent installation instructions](https://github.com/PrimeIntellect-ai/prime-agent#install).
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Run this on Windows x64.
+
+```powershell
+irm https://app.primeintellect.ai/prime-agent/install.ps1 | iex
+```
+
+</TabItem>
+</Tabs>
+
+## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
+
+Create `~/.prime/agent/models.json` with the following content. If the file already exists, add `exaone` under `providers` and keep your existing settings. Set `apiKey` to the name of the environment variable.
+
+If the directory does not exist, create it:
+
+<Tabs syncKey="os">
+<TabItem label="macOS / Linux / WSL">
+
+```bash
+mkdir -p ~/.prime/agent
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+New-Item -ItemType Directory -Force ~/.prime/agent
+```
+
+</TabItem>
+</Tabs>
+
+```json
+{
+  "providers": {
+    "exaone": {
+      "baseUrl": "https://api.exaone.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "EXAONE_API_KEY",
+      "compat": {
+        "thinkingFormat": "qwen-chat-template",
+        "supportsStore": false,
+        "supportsDeveloperRole": false,
+        "supportsStrictMode": false,
+        "maxTokensField": "max_tokens",
+        "requiresReasoningContentOnAssistantMessages": true
+      },
+      "models": [
+        {
+          "id": "k-exaone_v2.5",
+          "name": "K-EXAONE 2.5",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 524288,
+          "maxTokens": 32768
+        }
+      ]
+    }
+  }
+}
+```
+
+This configuration preserves earlier reasoning in subsequent requests. It uses the EXAONE API default reasoning effort (`max`) and sampling settings, with a 32,768-token output budget for this example.
+
+## <span id="실행하기" aria-hidden="true"></span>Run Prime Agent
+
+In the terminal where you set the API key, open your project directory and run:
+
+```bash
+prime-agent --model exaone/k-exaone_v2.5 --thinking max
+```
+
+For example, ask Prime Agent to find the project's main files with its Python REPL and explain what each file does. Concurrent subagents can reach the EXAONE API [usage limits](../../getting-started/#2-usage-limits).
