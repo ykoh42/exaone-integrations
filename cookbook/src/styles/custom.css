@@ -66,12 +66,20 @@ html[data-theme='dark'] .hero .actions > span:first-child > a:hover {
 [data-nova-code-container] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
+  align-items: center;
 }
 
-[data-nova-code-container] > :not(.cookbook-copy-button) {
-  grid-column: 1;
+[data-nova-code-container] > pre {
+  grid-column: 1 / -1;
+  grid-row: 2;
   min-width: 0;
+}
+
+[data-nova-code-container][data-nova-code-title] > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cookbook-copy-button {
