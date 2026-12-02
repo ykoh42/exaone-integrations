@@ -2,6 +2,8 @@
 
 Community-maintained providers for the EXAONE Chat Completions API. They preserve EXAONE reasoning history and expose model capabilities and token usage through Strands, LangChain, and Hermes.
 
+Find agent and framework setup guides in the [EXAONE Cookbook](https://ykoh42.github.io/exaone-integrations/).
+
 ## Get started
 
 Get an API key from the [EXAONE API Platform](https://docs.exaone.ai/en/docs/overview) and [set `EXAONE_API_KEY`](guides/getting-started.md#set-your-api-key). Pick a package for your framework:
