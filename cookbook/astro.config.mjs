@@ -48,16 +48,8 @@ export default defineConfig({
             ] },
             { label: '에이전트 개발', translations: { en: 'Agent development' }, items: [
               { slug: 'agents/strands-harness' },
-              {
-                slug: 'frameworks/strands',
-                label: 'Strands Harness SDK · 직접 구성',
-                translations: { en: 'Strands Harness SDK · Build your own' },
-              },
-              {
-                slug: 'frameworks/strands-harness',
-                label: 'Strands Harness · 기본 구성',
-                translations: { en: 'Strands Harness · Ready to use' },
-              },
+              { slug: 'frameworks/strands' },
+              { slug: 'frameworks/strands-harness' },
               { slug: 'frameworks/langchain' },
               { slug: 'frameworks/deep-agents' },
               { slug: 'frameworks/langgraph' },
