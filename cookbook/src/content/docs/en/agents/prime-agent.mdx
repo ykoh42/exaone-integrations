@@ -70,11 +70,11 @@ New-Item -ItemType Directory -Force ~/.prime/agent
       },
       "models": [
         {
-          "id": "k-exaone_v2.5",
-          "name": "K-EXAONE 2.5",
+          "id": "k-exaone",
+          "name": "K-EXAONE",
           "reasoning": true,
           "input": ["text"],
-          "contextWindow": 524288,
+          "contextWindow": 1048576,
           "maxTokens": 32768
         }
       ]
@@ -90,7 +90,7 @@ This configuration preserves earlier reasoning in subsequent requests. It uses t
 In the terminal where you set the API key, open your project directory and run:
 
 ```bash
-prime-agent --model exaone/k-exaone_v2.5 --thinking max
+prime-agent --model exaone/k-exaone --thinking max
 ```
 
 For example, ask Prime Agent to find the project's main files with its Python REPL and explain what each file does. Concurrent subagents can reach the EXAONE API [usage limits](../../getting-started/#2-usage-limits).

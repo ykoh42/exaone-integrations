@@ -47,18 +47,18 @@ Load any application `.env` file before constructing the model, or pass `api_key
 
 | Option | Description | Default |
 | --- | --- | --- |
-| `model_id` | EXAONE model ID. | `k-exaone_v2.5` |
+| `model_id` | EXAONE model ID. | `k-exaone` |
 | `base_url` | HTTP or HTTPS API base URL, including `/v1`. | `https://api.exaone.ai/v1` |
 | `stream` | Request a streaming response; `False` adapts a non-streaming response to Strands events. | `True` |
 | `temperature`, `top_p` | Sampling parameters. | `1.0`, `0.95` |
 | `max_tokens`, `top_k`, `presence_penalty` | Generation parameters. | Service defaults when omitted |
 | `reasoning_effort` | EXAONE reasoning setting. | Service default |
 | `preserve_thinking` | Ask EXAONE to preserve previous reasoning in model input. | `True` |
-| `enable_thinking` | Reasoning-generation option for compatible custom models. K-EXAONE 2.5 always reasons. | Service default |
+| `enable_thinking` | Reasoning-generation option for compatible custom models. K-EXAONE always reasons. | Service default |
 | `include_usage` | Set `stream_options.include_usage` on streaming requests. | `True` |
 | `response_format` | Response format for ordinary agent calls. | Omitted |
 | `timeout` | Deadline for sending the request, retry waits, reading the response, asynchronous metadata callbacks, and time the caller pauses between yielded stream events. A custom transport that stalls during cleanup can finish after the deadline. | No provider-imposed timeout |
-| `context_window_limit` | Override the context window reported to Strands. Set a positive token count. | `524288` for `k-exaone_v2.5`; otherwise resolved by the SDK |
+| `context_window_limit` | Override the context window reported to Strands. Set a positive token count. | `1048576` for `k-exaone`; otherwise resolved by the SDK |
 | `max_retries`, `base_retry_delay`, `max_retry_delay` | Optional retry policy. | `0` retries; `1` and `30` seconds |
 | `metadata_callback` | Callback for successful request metadata. | None |
 | `http_client` | Caller-owned `httpx.AsyncClient` for custom transport or headers. | Provider-managed client |
@@ -113,13 +113,13 @@ response = agent(
 )
 ```
 
-The provider sends text and image blocks in their original order. Strands Python image locations such as S3 are not converted to URLs; supply bytes. Image tool results remain unsupported. The default hosted K-EXAONE 2.5 model is text-only.
+The provider sends text and image blocks in their original order. Strands Python image locations such as S3 are not converted to URLs; supply bytes. Image tool results remain unsupported. The default hosted K-EXAONE model is text-only.
 
 See the [compatibility matrix](https://github.com/ykoh42/exaone-integrations/blob/main/COMPATIBILITY.md#known-server-side-observations) for server options and known limitations.
 
 ## Model information
 
-`ExaoneModel.model_info` exposes the known `k-exaone_v2.5` capabilities through Strands' standard `ModelInfo`: stateless Chat Completions, forced tool choice, native JSON Schema output, and a 524,288-token context window. An independent maximum output size and a prompt-caching mechanism are left unknown.
+`ExaoneModel.model_info` exposes the known `k-exaone` capabilities through Strands' standard `ModelInfo`: stateless Chat Completions, forced tool choice, native JSON Schema output, and a 1,048,576-token context window. An independent maximum output size and a prompt-caching mechanism are left unknown.
 
 The SDK owns how these facts are used. Explicit `model_info` fields override the provider's defaults; unspecified fields inherit. `model_info.limits.context_window` takes precedence over `context_window_limit`. Provider defaults apply only to the known model ID at the hosted endpoint. For other endpoints or model IDs, the SDK's lookup or fallback applies unless you configure its actual limits and capabilities. Explicit limits remain in effect when changing models.
 
@@ -127,7 +127,7 @@ The context budget covers input plus output, including reasoning. See the [EXAON
 
 ## Reasoning and tools
 
-The provider stores reasoning separately from the final answer and sends it back as reasoning_content when it appears in the Strands conversation. By default, requests use EXAONE's recommended agent settings: temperature=1.0, top_p=0.95, and preserve_thinking=True. K-EXAONE 2.5 always reasons; `enable_thinking` can be forwarded for compatible custom models.
+The provider stores reasoning separately from the final answer and sends it back as reasoning_content when it appears in the Strands conversation. By default, requests use EXAONE's recommended agent settings: temperature=1.0, top_p=0.95, and preserve_thinking=True. K-EXAONE always reasons; `enable_thinking` can be forwarded for compatible custom models.
 
 When consuming `model.stream()` directly, execute tools only after `messageStop` reports `tool_use`: a `max_tokens` stop can include incomplete fragments, while missing tool IDs or names and duplicate IDs cause a provider error. When the Strands SDK processes malformed tool arguments, it may log a warning containing part of those arguments, which can include sensitive data.
 

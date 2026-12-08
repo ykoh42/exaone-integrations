@@ -41,21 +41,21 @@ Merge the following into `~/.openclaw/openclaw.json`. If you already have a conf
         "apiKey": "${EXAONE_API_KEY}",
         "api": "openai-completions",
         "models": [{
-          "id": "k-exaone_v2.5",
-          "name": "K-EXAONE 2.5",
+          "id": "k-exaone",
+          "name": "K-EXAONE",
           "reasoning": true,
-          "compat": {"supportedReasoningEfforts": ["low", "medium", "high", "max"]},
+          "compat": {"supportedReasoningEfforts": ["low", "high", "max"]},
           "input": ["text"],
-          "contextWindow": 524288
+          "contextWindow": 1048576
         }]
       }
     }
   },
   "agents": {
     "defaults": {
-      "model": {"primary": "exaone/k-exaone_v2.5"},
+      "model": {"primary": "exaone/k-exaone"},
       "models": {
-        "exaone/k-exaone_v2.5": {
+        "exaone/k-exaone": {
           "params": {
             "chat_template_kwargs": {"preserve_thinking": true}
           }
@@ -72,7 +72,7 @@ Validate the configuration and ask the agent to work on a task.
 
 ```bash
 openclaw config validate
-openclaw agent exec --model exaone/k-exaone_v2.5 --thinking max "Explain the current project"
+openclaw agent exec --model exaone/k-exaone --thinking max "Explain the current project"
 ```
 
 The agent can read files and run commands, so check your working directory and request.

@@ -31,8 +31,8 @@ import { InvalidToolArguments, checkToolCompletion, isToolCompletion, correction
 import type { InvalidCallDetails, RecoveryContext } from "./recovery-context.js";
 
 const DEFAULT_BASE_URL = "https://api.exaone.ai/v1";
-const DEFAULT_MODEL = "k-exaone_v2.5";
-const MAX_CONTEXT_TOKENS = 524_288;
+const DEFAULT_MODEL = "k-exaone";
+const MAX_CONTEXT_TOKENS = 1_048_576;
 
 type ExaoneMessageStructure = StandardMessageStructure;
 
@@ -924,8 +924,8 @@ function validateRequestBody(body: Record<string, unknown>, baseUrl: string): vo
     if (typeof maxTokens !== "number" || !Number.isInteger(maxTokens) || maxTokens < 0) {
       throw new RangeError("max_tokens must be a non-negative integer.");
     }
-    if (body.model === DEFAULT_MODEL && baseUrl === DEFAULT_BASE_URL && maxTokens > MAX_CONTEXT_TOKENS) {
-      throw new RangeError(`max_tokens cannot exceed ${MAX_CONTEXT_TOKENS} for ${DEFAULT_MODEL}.`);
+    if ((body.model === DEFAULT_MODEL || body.model === "k-exaone_v2.5") && baseUrl === DEFAULT_BASE_URL && maxTokens > (body.model === DEFAULT_MODEL ? MAX_CONTEXT_TOKENS : 524_288)) {
+      throw new RangeError(`max_tokens cannot exceed ${body.model === DEFAULT_MODEL ? MAX_CONTEXT_TOKENS : 524_288} for ${body.model}.`);
     }
   }
   if (body.n !== undefined && (!Number.isInteger(body.n) || (body.n as number) < 1)) {
@@ -964,9 +964,9 @@ function validateOptions(options: {
   if (options.timeout !== undefined && (!Number.isFinite(options.timeout) || options.timeout < 0)) {
     throw new RangeError("timeout must be finite and non-negative.");
   }
-  if (options.model === DEFAULT_MODEL && options.baseUrl.replace(/\/+$/, "") === DEFAULT_BASE_URL &&
-      options.maxTokens !== undefined && options.maxTokens > MAX_CONTEXT_TOKENS) {
-    throw new RangeError(`maxTokens cannot exceed ${MAX_CONTEXT_TOKENS} for ${DEFAULT_MODEL}.`);
+  if ((options.model === DEFAULT_MODEL || options.model === "k-exaone_v2.5") && options.baseUrl.replace(/\/+$/, "") === DEFAULT_BASE_URL &&
+      options.maxTokens !== undefined && options.maxTokens > (options.model === DEFAULT_MODEL ? MAX_CONTEXT_TOKENS : 524_288)) {
+    throw new RangeError(`maxTokens cannot exceed ${options.model === DEFAULT_MODEL ? MAX_CONTEXT_TOKENS : 524_288} for ${options.model}.`);
   }
 }
 

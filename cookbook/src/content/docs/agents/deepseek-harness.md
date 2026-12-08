@@ -19,7 +19,7 @@ DeepSeek Harness는 개발자 프리뷰로, 버전 간 설정이 바뀔 수 있�
 - id: agent-default-model
   config:
     provider: exaone
-    model: k-exaone_v2.5
+    model: k-exaone
 - id: session-title-llm
   disabled: true
 - id: llm-pi-ai
@@ -38,8 +38,8 @@ DeepSeek Harness는 개발자 프리뷰로, 버전 간 설정이 바뀔 수 있�
           chatTemplateKwargs:
             preserve_thinking: true
         models:
-          - id: k-exaone_v2.5
-            contextWindow: 524288
+          - id: k-exaone
+            contextWindow: 1048576
             reasoningEfforts:
               max: max
 ```

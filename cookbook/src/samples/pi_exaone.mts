@@ -2,8 +2,8 @@ import { createModels, createProvider, envApiKeyAuth, type Model } from '@earend
 import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
 
 export const model = {
-  id: 'k-exaone_v2.5',
-  name: 'K-EXAONE 2.5',
+  id: 'k-exaone',
+  name: 'K-EXAONE',
   provider: 'exaone',
   api: 'openai-completions',
   baseUrl: 'https://api.exaone.ai/v1',
@@ -17,7 +17,7 @@ export const model = {
     thinkingFormat: 'openai',
     maxTokensField: 'max_tokens',
   },
-  contextWindow: 524_288,
+  contextWindow: 1_048_576,
   maxTokens: 16_384,
   cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 } satisfies Model<'openai-completions'>

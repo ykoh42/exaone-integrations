@@ -95,7 +95,7 @@ report('metadata', { requests: requests.length, reasoningTokens: true, requestId
 const { retry429Fetch } = await import('./live-throttle.mjs')
 const baselineStart = requests.length
 const baseline = new OpenAIModel({
-  api: 'chat', modelId: 'k-exaone_v2.5', apiKey: process.env.EXAONE_API_KEY, maxTokens: 512,
+  api: 'chat', modelId: 'k-exaone', apiKey: process.env.EXAONE_API_KEY, maxTokens: 512,
   clientConfig: { baseURL: 'https://api.exaone.ai/v1', maxRetries: 0, fetch: retry429Fetch(fetchWithProbe) },
   params: { reasoning_effort: 'low', chat_template_kwargs: { preserve_thinking: true } },
 })

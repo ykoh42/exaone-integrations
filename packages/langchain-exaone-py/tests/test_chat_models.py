@@ -119,7 +119,7 @@ def test_forwards_endpoint_reasoning_effort_without_changing_thinking(
 
 def test_hosted_default_retains_known_request_limits() -> None:
     with pytest.raises(ValidationError, match="context limit"):
-        ChatEXAONE(api_key="synthetic", max_tokens=524_289)
+        ChatEXAONE(api_key="synthetic", max_tokens=1_048_577)
     with pytest.raises(ValidationError, match="top_k"):
         ChatEXAONE(api_key="synthetic", top_k=0)
     with pytest.raises(ValidationError, match="reasoning_effort"):

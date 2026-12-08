@@ -28,12 +28,12 @@ Add these settings to `.config/kilo/kilo.jsonc` in your home directory. If you a
         "baseURL": "https://api.exaone.ai/v1"
       },
       "models": {
-        "k-exaone_v2.5": {
-          "name": "K-EXAONE 2.5",
+        "k-exaone": {
+          "name": "K-EXAONE",
           "tool_call": true,
           "reasoning": true,
           "interleaved": {"field": "reasoning_content"},
-          "limit": {"context": 524288, "output": 524288},
+          "limit": {"context": 1048576, "output": 1048576},
           "options": {
             "reasoningEffort": "max",
             "temperature": 1.0,
@@ -52,7 +52,7 @@ Add these settings to `.config/kilo/kilo.jsonc` in your home directory. If you a
 Run this command from your project directory to summarize its README.
 
 ```bash
-kilo run --model exaone/k-exaone_v2.5 --agent ask "Read README.md and briefly explain the purpose of this project."
+kilo run --model exaone/k-exaone --agent ask "Read README.md and briefly explain the purpose of this project."
 ```
 
 [Kilo model configuration](https://kilo.ai/docs/code-with-ai/agents/custom-models)

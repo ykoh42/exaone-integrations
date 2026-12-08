@@ -7,10 +7,16 @@ describe('EXAONE model info', () => {
   it('provides known capabilities without inventing output or caching limits', () => {
     const model = new ExaoneModel()
     expect(model.modelInfo).toMatchObject({
-      limits: { contextWindow: 524_288 },
+      limits: { contextWindow: 1_048_576 },
       capabilities: { stateful: false, forcedToolChoice: true, nativeStructuredOutput: true },
     })
     expect(model.getConfig().modelInfo).toBeUndefined()
+  })
+
+  it('preserves the legacy model profile', () => {
+    const model = new ExaoneModel({ modelId: 'k-exaone_v2.5' })
+    expect(model.getConfig().modelId).toBe('k-exaone_v2.5')
+    expect(model.modelInfo.limits?.contextWindow).toBe(524_288)
   })
 
   it('preserves false overrides and the SDK limit precedence', () => {
@@ -37,7 +43,7 @@ describe('EXAONE model info', () => {
       capabilities: { forcedToolChoice: undefined, nativeStructuredOutput: undefined },
     } })
     expect(model.modelInfo.capabilities?.forcedToolChoice).toBe(true)
-    expect(model.modelInfo.limits?.contextWindow).toBe(524_288)
+    expect(model.modelInfo.limits?.contextWindow).toBe(1_048_576)
     expect(model.modelInfo.capabilities?.nativeStructuredOutput).toBe(true)
   })
 

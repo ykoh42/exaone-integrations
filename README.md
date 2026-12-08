@@ -14,7 +14,7 @@ Get an API key from the [EXAONE API Platform](https://docs.exaone.ai/en/docs/ove
 | LangChain Deep Agents | [Python quick start](packages/langchain-exaone-py/#quick-start) | [TypeScript quick start](packages/langchain-exaone-ts/#quick-start) |
 | Hermes Agent | [Installation](packages/hermes-exaone/) | — |
 
-The providers default to hosted K-EXAONE 2.5. See [model and server compatibility](COMPATIBILITY.md) for self-hosted endpoints, the [roadmap](ROADMAP.md) for planned work, and [contributing](CONTRIBUTING.md) for development.
+The providers default to hosted K-EXAONE. See [model and server compatibility](COMPATIBILITY.md) for self-hosted endpoints, the [roadmap](ROADMAP.md) for planned work, and [contributing](CONTRIBUTING.md) for development.
 
 ## Examples
 

@@ -13,7 +13,7 @@ const orders = new Map([
 ]);
 
 const agent = new ToolLoopAgent({
-  model: exaone.chatModel("k-exaone_v2.5"),
+  model: exaone.chatModel("k-exaone"),
   instructions: "Use the order lookup tool for order details. Answer in the user's language.",
   temperature: 1,
   topP: 0.95,

@@ -42,7 +42,7 @@ Keep the key out of source control and browser code. For deployed applications, 
 
 ## Run your first agent
 
-The examples below use the hosted K-EXAONE 2.5 endpoint through `EXAONE_API_KEY`.
+The examples below use the hosted K-EXAONE endpoint through `EXAONE_API_KEY`.
 
 | Framework | Python | TypeScript |
 | --- | --- | --- |

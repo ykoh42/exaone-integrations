@@ -86,7 +86,7 @@ def _new_metadata_fields(value: Mapping[str, Any], seen: dict[str, Any]) -> dict
 
 
 def _is_hosted_default(data: Mapping[str, Any]) -> bool:
-    return data.get("model") == "k-exaone_v2.5" and data.get("base_url", "").rstrip("/") == "https://api.exaone.ai/v1"
+    return data.get("model") in {"k-exaone", "k-exaone_v2.5"} and data.get("base_url", "").rstrip("/") == "https://api.exaone.ai/v1"
 
 
 class ExaoneAPIError(Exception):
@@ -732,7 +732,7 @@ async def _decode_sse_async(lines: Any, complete: list[bool] | None = None) -> A
 
 
 class ChatEXAONE(BaseChatModel):
-    """LangChain chat model for the K-EXAONE 2.5 Chat Completions API.
+    """LangChain chat model for the K-EXAONE Chat Completions API.
 
     The API key defaults to the ``EXAONE_API_KEY`` environment variable. The
     model preserves EXAONE reasoning on assistant messages so it can be sent
@@ -749,7 +749,7 @@ class ChatEXAONE(BaseChatModel):
 
     model_config = ConfigDict(arbitrary_types_allowed=True, protected_namespaces=())
 
-    model: str = Field(default="k-exaone_v2.5", description="EXAONE model ID.")
+    model: str = Field(default="k-exaone", description="EXAONE model ID.")
     api_key: SecretStr = Field(
         default_factory=lambda: SecretStr(os.environ.get("EXAONE_API_KEY", "")),
         repr=False,
@@ -826,8 +826,10 @@ class ChatEXAONE(BaseChatModel):
     def _check_max_tokens(cls, value: int | None, info: ValidationInfo) -> int | None:
         if value is not None and value < 0:
             raise ValueError("max_tokens must be non-negative")
-        if value is not None and value > 524_288 and _is_hosted_default(info.data):
-            raise ValueError("max_tokens cannot exceed the EXAONE context limit of 524288")
+        if value is not None and _is_hosted_default(info.data):
+            limit = 1_048_576 if info.data.get("model") == "k-exaone" else 524_288
+            if value > limit:
+                raise ValueError(f"max_tokens cannot exceed the EXAONE context limit of {limit}")
         return value
 
     @field_validator("temperature")

@@ -293,7 +293,7 @@ async def test_forwards_endpoint_reasoning_effort_without_changing_thinking(
 
 def test_hosted_default_retains_known_request_limits() -> None:
     with pytest.raises(ValueError, match="context limit"):
-        ExaoneModel(api_key="synthetic", max_tokens=524_289)
+        ExaoneModel(api_key="synthetic", max_tokens=1_048_577)
     with pytest.raises(ValueError, match="top_k"):
         ExaoneModel(api_key="synthetic", top_k=0)
     with pytest.raises(ValueError, match="reasoning_effort"):
@@ -1008,7 +1008,7 @@ def test_strands_model_info_override_is_supported() -> None:
     capabilities_only = ExaoneModel(
         api_key="key", model_info=ModelInfo(capabilities=ModelCapabilities(native_structured_output=True))
     )
-    assert capabilities_only.model_info.limits.context_window == 524288
+    assert capabilities_only.model_info.limits.context_window == 1048576
     assert ExaoneModel(api_key="key", context_window_limit=None).get_config()["context_window_limit"] is None
 
 

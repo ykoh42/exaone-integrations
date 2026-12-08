@@ -123,7 +123,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/langchain-exaone-minimum-core-venv"
           "$RUNNER_TEMP/langchain-exaone-minimum-core-venv/bin/python" -m pip install 'langchain-core==1.3.3' 'langchain-tests==1.1.5' 'pytest>=9,<10' 'pytest-asyncio>=1,<2' dist/*.whl
-          "$RUNNER_TEMP/langchain-exaone-minimum-core-venv/bin/python" -c 'from langchain_core.language_models import BaseChatModel; from langchain_exaone import ChatEXAONE; model = ChatEXAONE(api_key="package-check"); assert isinstance(model, BaseChatModel); assert model.profile["max_input_tokens"] == 524288'
+          "$RUNNER_TEMP/langchain-exaone-minimum-core-venv/bin/python" -c 'from langchain_core.language_models import BaseChatModel; from langchain_exaone import ChatEXAONE; model = ChatEXAONE(api_key="package-check"); assert isinstance(model, BaseChatModel); assert model.profile["max_input_tokens"] == 1048576'
           "$RUNNER_TEMP/langchain-exaone-minimum-core-venv/bin/python" -m pytest tests
 
   langchain-python-latest:

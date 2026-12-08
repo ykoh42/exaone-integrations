@@ -226,7 +226,7 @@ function requestParameters(config: ExaoneModelConfig, messages: Message[], optio
   const stream = config.stream ?? true
   const result: Record<string, unknown> = {
     ...params,
-    model: config.modelId ?? 'k-exaone_v2.5',
+    model: config.modelId ?? 'k-exaone',
     messages: formatMessages(messages, options),
     stream,
   }
@@ -717,7 +717,7 @@ export class ExaoneModel extends Model<ExaoneModelConfig> {
   #recovery = false
   constructor(config: ExaoneModelConfig = {}) {
     super()
-    this.#config = { modelId: 'k-exaone_v2.5', ...copyConfig(config) }
+    this.#config = { modelId: 'k-exaone', ...copyConfig(config) }
     validateModelConfig(this.#config)
   }
   /** Update the model configuration. Invalid options leave the current configuration unchanged. */
@@ -734,13 +734,13 @@ export class ExaoneModel extends Model<ExaoneModelConfig> {
   /** Known EXAONE capabilities, with caller overrides taking precedence. */
   override get modelInfo(): ModelInfo {
     const info = super.modelInfo
-    if (this.#config.modelId !== 'k-exaone_v2.5' || (this.#config.baseURL ?? 'https://api.exaone.ai/v1').replace(/\/+$/, '') !== 'https://api.exaone.ai/v1') return info
+    if (!['k-exaone', 'k-exaone_v2.5'].includes(this.#config.modelId ?? 'k-exaone') || (this.#config.baseURL ?? 'https://api.exaone.ai/v1').replace(/\/+$/, '') !== 'https://api.exaone.ai/v1') return info
     const overrides = this.#config.modelInfo?.capabilities
     return Object.freeze({
       ...info,
       limits: Object.freeze({
         ...info.limits,
-        contextWindow: this.#config.modelInfo?.limits?.contextWindow ?? this.#config.contextWindowLimit ?? 524_288,
+        contextWindow: this.#config.modelInfo?.limits?.contextWindow ?? this.#config.contextWindowLimit ?? (this.#config.modelId === 'k-exaone_v2.5' ? 524_288 : 1_048_576),
       }),
       capabilities: Object.freeze({
         ...info.capabilities,

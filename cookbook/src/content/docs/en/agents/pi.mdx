@@ -46,11 +46,11 @@ New-Item -ItemType Directory -Force ~/.pi/agent
       "api": "openai-completions",
       "apiKey": "$EXAONE_API_KEY",
       "models": [{
-        "id": "k-exaone_v2.5",
-        "name": "K-EXAONE 2.5",
+        "id": "k-exaone",
+        "name": "K-EXAONE",
         "reasoning": true,
         "input": ["text"],
-        "contextWindow": 524288,
+        "contextWindow": 1048576,
         "thinkingLevelMap": {"off": null, "minimal": null, "xhigh": null, "max": "max"},
         "samplingParams": {
           "chat_template_kwargs": {"preserve_thinking": true}
@@ -72,7 +72,7 @@ New-Item -ItemType Directory -Force ~/.pi/agent
 Start Pi in the project directory you want to work with. For example, ask it to explain the project's main files.
 
 ```bash
-pi --model exaone/k-exaone_v2.5 --thinking max
+pi --model exaone/k-exaone --thinking max
 ```
 
 Pi can read files and run commands, so check your working directory and request.

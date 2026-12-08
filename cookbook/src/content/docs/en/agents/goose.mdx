@@ -37,8 +37,8 @@ Create `custom_exaone.json` at the following location.
   "supports_streaming": true,
   "preserves_thinking": true,
   "models": [{
-    "name": "k-exaone_v2.5",
-    "context_limit": 524288,
+    "name": "k-exaone",
+    "context_limit": 1048576,
     "reasoning": true,
     "request_params": {
       "reasoning_effort": "max",
@@ -61,7 +61,7 @@ GOOSE_DISABLE_SESSION_NAMING: true
 Run this command from your project directory.
 
 ```bash
-goose run --provider custom_exaone --model k-exaone_v2.5 --with-builtin developer --text "Use the tree tool to list the project files and summarize its structure."
+goose run --provider custom_exaone --model k-exaone --with-builtin developer --text "Use the tree tool to list the project files and summarize its structure."
 ```
 
 [goose provider configuration](https://goose-docs.ai/docs/getting-started/providers#configure-custom-provider)

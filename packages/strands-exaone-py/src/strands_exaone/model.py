@@ -42,7 +42,7 @@ T = TypeVar("T", bound=BaseModel)
 R = TypeVar("R")
 P = ParamSpec("P")
 MetadataCallback = Callable[[dict[str, Any]], Any]
-MAX_CONTEXT_TOKENS = 524_288
+MAX_CONTEXT_TOKENS = 1_048_576
 _SUPPORTED_CONFIG = {
     "model_id",
     "base_url",
@@ -165,7 +165,7 @@ def _validate_numbers(config: dict[str, Any]) -> None:
 
 
 def _is_hosted_default(config: dict[str, Any]) -> bool:
-    return config["model_id"] == "k-exaone_v2.5" and config["base_url"].rstrip("/") == "https://api.exaone.ai/v1"
+    return config["model_id"] in {"k-exaone", "k-exaone_v2.5"} and config["base_url"].rstrip("/") == "https://api.exaone.ai/v1"
 
 
 def _validate_sampling_numbers(config: dict[str, Any]) -> None:
@@ -190,12 +190,13 @@ def _validate_token_limits(config: dict[str, Any]) -> None:
         raise ValueError("context_window_limit must be an integer")
     if config.get("max_tokens") is not None and config["max_tokens"] < 0:
         raise ValueError("max_tokens cannot be negative")
+    context_limit = MAX_CONTEXT_TOKENS if config["model_id"] == "k-exaone" else 524_288
     if (
         config.get("max_tokens") is not None
-        and config["max_tokens"] > MAX_CONTEXT_TOKENS
+        and config["max_tokens"] > context_limit
         and _is_hosted_default(config)
     ):
-        raise ValueError(f"max_tokens cannot exceed the EXAONE context limit of {MAX_CONTEXT_TOKENS}")
+        raise ValueError(f"max_tokens cannot exceed the EXAONE context limit of {context_limit}")
     if config.get("context_window_limit") is not None and config["context_window_limit"] <= 0:
         raise ValueError("context_window_limit must be a positive integer")
 
@@ -488,7 +489,7 @@ class ExaoneModel(Model):
         self,
         *,
         api_key: str | None = None,
-        model_id: str = "k-exaone_v2.5",
+        model_id: str = "k-exaone",
         base_url: str = "https://api.exaone.ai/v1",
         stream: bool = True,
         max_tokens: int | None = None,
@@ -515,7 +516,7 @@ class ExaoneModel(Model):
 
         Args:
             api_key: API key. Defaults to the ``EXAONE_API_KEY`` environment variable.
-            model_id: EXAONE model identifier. Defaults to ``k-exaone_v2.5``.
+            model_id: EXAONE model identifier. Defaults to ``k-exaone``.
             base_url: API base URL including ``/v1``. Defaults to ``https://api.exaone.ai/v1``.
             stream: Whether to request a streaming Chat Completions response.
             max_tokens: Maximum generated tokens, including reasoning tokens.
@@ -526,7 +527,7 @@ class ExaoneModel(Model):
             reasoning_effort: EXAONE reasoning effort.
             preserve_thinking: Whether EXAONE should preserve previous reasoning in its input.
                 Reasoning present in the conversation is forwarded independently of this setting.
-            enable_thinking: Reasoning setting for compatible custom models. K-EXAONE 2.5 always reasons.
+            enable_thinking: Reasoning setting for compatible custom models. K-EXAONE always reasons.
             include_usage: Whether to request usage in a streaming response. Defaults to true.
             response_format: Output format for ordinary model calls.
             timeout: Deadline for requests, retry waits, response reads, asynchronous metadata callbacks, and
@@ -534,7 +535,7 @@ class ExaoneModel(Model):
                 transport may delay cleanup beyond the deadline. Defaults to no provider-imposed timeout.
             params: Additional EXAONE Chat Completions parameters.
             context_window_limit: Optional context window override in tokens. The known default model uses
-                524,288 tokens; for other models, the SDK resolves the limit unless it is configured.
+                1,048,576 tokens; for other models, the SDK resolves the limit unless it is configured.
             model_info: Overrides the model facts exposed to Strands. This follows the SDK merge
                 contract and takes precedence over the context_window_limit shorthand.
             metadata_callback: Callback for response metadata after a successful response.
@@ -596,7 +597,9 @@ class ExaoneModel(Model):
         return ModelInfo.merge(
             info,
             ModelInfo(
-                limits=ModelLimits(context_window=524_288),
+                limits=ModelLimits(
+                    context_window=MAX_CONTEXT_TOKENS if self._config["model_id"] == "k-exaone" else 524_288
+                ),
                 capabilities=ModelCapabilities(stateful=False, forced_tool_choice=True, native_structured_output=True),
             ),
             ModelInfo(limits=ModelLimits(context_window=self._config.get("context_window_limit"))),

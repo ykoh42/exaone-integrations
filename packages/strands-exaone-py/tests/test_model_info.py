@@ -13,7 +13,7 @@ from strands_exaone import ExaoneModel
 def test_known_model_capabilities_and_context() -> None:
     model = ExaoneModel(api_key="synthetic")
     info = model.model_info
-    assert info.limits.context_window == 524_288
+    assert info.limits.context_window == 1_048_576
     assert info.limits.max_output_tokens is None
     assert info.capabilities.stateful is False
     assert info.capabilities.forced_tool_choice is True
@@ -24,9 +24,9 @@ def test_known_model_capabilities_and_context() -> None:
 
 def test_unset_context_inherits_known_limit() -> None:
     model = ExaoneModel(api_key="synthetic", context_window_limit=None)
-    assert model.model_info.limits.context_window == 524_288
+    assert model.model_info.limits.context_window == 1_048_576
     model.update_config(model_info=ModelInfo(limits=ModelLimits(context_window=None)))
-    assert model.model_info.limits.context_window == 524_288
+    assert model.model_info.limits.context_window == 1_048_576
 
 
 def test_custom_model_does_not_inherit_exaone_context_and_tracks_model_changes() -> None:
@@ -109,3 +109,9 @@ async def test_agent_retains_sdk_structured_output_contract() -> None:
         result = await agent.invoke_async("Extract Alex.", structured_output_model=Contact)
     assert result.structured_output == Contact(name="Alex")
     assert bodies[0]["tools"][0]["function"]["parameters"]["properties"]["name"]["type"] == "string"
+
+
+def test_legacy_model_id_is_preserved() -> None:
+    model = ExaoneModel(model_id="k-exaone_v2.5", api_key="synthetic")
+    assert model.get_config()["model_id"] == "k-exaone_v2.5"
+    assert model.model_info.limits.context_window == 524_288

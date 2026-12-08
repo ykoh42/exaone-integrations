@@ -1,6 +1,6 @@
 # Model and server compatibility
 
-Hosted [K-EXAONE 2.5](https://docs.exaone.ai/ko/docs/k-exaone-2.5) is the text-only default and is verified with live API calls. The self-hosted recipes below are covered by provider fixtures and isolated server checks. End-to-end inference on these recipes still needs verification.
+Hosted [K-EXAONE](https://docs.exaone.ai/ko/docs/k-exaone-2.5) is the text-only default and is verified with live API calls. The self-hosted recipes below are covered by provider fixtures and isolated server checks. End-to-end inference on these recipes still needs verification.
 
 ## Server versions and parser configurations
 

@@ -35,7 +35,7 @@ Add the following to `opencode.json` in your project directory. If the file alre
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "exaone/k-exaone_v2.5",
+  "model": "exaone/k-exaone",
   "providers": {
     "exaone": {
       "package": "@opencode/ai/providers/openai-compatible",
@@ -45,8 +45,8 @@ Add the following to `opencode.json` in your project directory. If the file alre
         "apiKey": "{env:EXAONE_API_KEY}"
       },
       "models": {
-        "k-exaone_v2.5": {
-          "name": "K-EXAONE 2.5",
+        "k-exaone": {
+          "name": "K-EXAONE",
           "capabilities": {
             "tools": true,
             "input": ["text"],

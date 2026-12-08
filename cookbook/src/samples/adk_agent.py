@@ -16,7 +16,7 @@ async def main() -> None:
     agent = Agent(
         name="order_agent",
         model=LiteLlm(
-            model="openai/k-exaone_v2.5",
+            model="openai/k-exaone",
             api_base="https://api.exaone.ai/v1",
             api_key=os.environ["EXAONE_API_KEY"],
             extra_body={"chat_template_kwargs": {"preserve_thinking": True}},

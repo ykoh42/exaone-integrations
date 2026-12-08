@@ -41,21 +41,21 @@ iwr -useb https://openclaw.ai/install.ps1 | iex
         "apiKey": "${EXAONE_API_KEY}",
         "api": "openai-completions",
         "models": [{
-          "id": "k-exaone_v2.5",
-          "name": "K-EXAONE 2.5",
+          "id": "k-exaone",
+          "name": "K-EXAONE",
           "reasoning": true,
-          "compat": {"supportedReasoningEfforts": ["low", "medium", "high", "max"]},
+          "compat": {"supportedReasoningEfforts": ["low", "high", "max"]},
           "input": ["text"],
-          "contextWindow": 524288
+          "contextWindow": 1048576
         }]
       }
     }
   },
   "agents": {
     "defaults": {
-      "model": {"primary": "exaone/k-exaone_v2.5"},
+      "model": {"primary": "exaone/k-exaone"},
       "models": {
-        "exaone/k-exaone_v2.5": {
+        "exaone/k-exaone": {
           "params": {
             "chat_template_kwargs": {"preserve_thinking": true}
           }
@@ -72,7 +72,7 @@ iwr -useb https://openclaw.ai/install.ps1 | iex
 
 ```bash
 openclaw config validate
-openclaw agent exec --model exaone/k-exaone_v2.5 --thinking max "현재 프로젝트를 설명해 줘"
+openclaw agent exec --model exaone/k-exaone --thinking max "현재 프로젝트를 설명해 줘"
 ```
 
 에이전트는 파일을 읽거나 명령을 실행할 수 있으므로 작업 위치와 요청 내용을 확인하세요.

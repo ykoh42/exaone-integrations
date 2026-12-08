@@ -167,7 +167,7 @@ describe('ExaoneModel', () => {
   })
 
   it('retains known request limits for the hosted default', () => {
-    expect(() => new ExaoneModel({ maxTokens: 524_289 })).toThrow(/context limit/)
+    expect(() => new ExaoneModel({ maxTokens: 1_048_577 })).toThrow(/context limit/)
     expect(() => new ExaoneModel({ topK: 0 })).toThrow(/topK/)
     expect(() => new ExaoneModel({ reasoningEffort: 'xhigh' })).toThrow(/reasoningEffort/)
     expect(new ExaoneModel({ reasoningEffort: 'medium' }).getConfig().reasoningEffort).toBe('medium')
@@ -186,7 +186,7 @@ describe('ExaoneModel', () => {
     expect(model.modelInfo.limits.contextWindow).toBe(2048)
     expect(model.modelInfo.limits.maxOutputTokens).toBe(1024)
     const capabilitiesOnly = new ExaoneModel({ modelInfo: { capabilities: { nativeStructuredOutput: true } } })
-    expect(capabilitiesOnly.modelInfo.limits.contextWindow).toBe(524_288)
+    expect(capabilitiesOnly.modelInfo.limits.contextWindow).toBe(1_048_576)
   })
 
   it.each(['low', 'medium', 'high', 'max'] as const)('sends reasoning effort %s', async (reasoningEffort) => {
@@ -226,7 +226,7 @@ describe('ExaoneModel', () => {
     })
     const init = (fetcher.mock.calls as unknown as [string, RequestInit][])[0]![1]
     const body = JSON.parse(String(init.body))
-    expect(body).toMatchObject({ model: 'k-exaone_v2.5', max_tokens: 0, top_k: 1, reasoning_effort: 'medium', stream_options: { include_usage: false }, chat_template_kwargs: { preserve_thinking: true, enable_thinking: false } })
+    expect(body).toMatchObject({ model: 'k-exaone', max_tokens: 0, top_k: 1, reasoning_effort: 'medium', stream_options: { include_usage: false }, chat_template_kwargs: { preserve_thinking: true, enable_thinking: false } })
     expect(JSON.stringify(model.getConfig())).not.toContain('private-key')
   })
 

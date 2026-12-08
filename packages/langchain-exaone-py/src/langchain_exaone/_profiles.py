@@ -7,10 +7,10 @@ from langchain_core.language_models.model_profile import ModelProfile
 
 def get_model_profile(model: str) -> ModelProfile | None:
     """Return a fresh profile for a known model, or None when its facts are unknown."""
-    if model != "k-exaone_v2.5":
+    if model not in {"k-exaone", "k-exaone_v2.5"}:
         return None
     profile = {
-        "max_input_tokens": 524_288,
+        "max_input_tokens": 1_048_576 if model == "k-exaone" else 524_288,
         "text_inputs": True,
         "text_outputs": True,
         "image_inputs": False,
@@ -24,7 +24,7 @@ def get_model_profile(model: str) -> ModelProfile | None:
         "audio_outputs": False,
         "video_outputs": False,
         "reasoning_output": True,
-        "reasoning_effort_levels": ["low", "medium", "high", "max"],
+        "reasoning_effort_levels": ["low", "high", "max"] if model == "k-exaone" else ["low", "medium", "high", "max"],
         "reasoning_effort_default": "max",
         "tool_calling": True,
         "tool_choice": True,

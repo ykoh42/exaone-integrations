@@ -1,6 +1,6 @@
 # `langchain-exaone`
 
-This community-maintained package connects LangChain chat models to the K-EXAONE 2.5 Chat Completions API. It is maintained independently of LG AI Research and LangChain, and is not affiliated with or endorsed by either organization.
+This community-maintained package connects LangChain chat models to the K-EXAONE Chat Completions API. It is maintained independently of LG AI Research and LangChain, and is not affiliated with or endorsed by either organization.
 
 It implements LangChain's `BaseChatModel` interface and supports synchronous and asynchronous calls, streaming, tool calls, structured-output binding, usage metadata, and EXAONE reasoning history.
 
@@ -41,9 +41,9 @@ LangChain's deserializer allows only registered integration classes by default. 
 
 ## Model profile
 
-`ChatEXAONE().profile` provides LangChain's standard model profile for `k-exaone_v2.5`: a 524,288-token context budget, text input and output, reasoning, tool calling and choice. Image, audio, video, and PDF inputs and non-text outputs are unsupported. The combined input and output, including reasoning, must fit within the context budget; no independent `max_output_tokens` profile value is inferred.
+`ChatEXAONE().profile` provides LangChain's standard model profile for `k-exaone`: a 1,048,576-token context budget, text input and output, reasoning, tool calling and choice. Image, audio, video, and PDF inputs and non-text outputs are unsupported. The combined input and output, including reasoning, must fit within the context budget; no independent `max_output_tokens` profile value is inferred.
 
-K-EXAONE 2.5 supports `low`, `medium`, `high`, and `max` reasoning effort. The default is `max`.
+K-EXAONE supports `low`, `high`, and `max` reasoning effort. The default is `max`.
 
 LangChain and Deep Agents can use this profile for context management and structured-output strategy selection. A custom endpoint or unknown model ID has no inferred profile. Pass `profile={...}` to replace the defaults using LangChain's public constructor option; `profile={}` leaves capabilities unspecified. Profiles are application metadata and are not sent as API parameters.
 
@@ -53,7 +53,7 @@ See [LangChain model profiles](https://docs.langchain.com/oss/python/langchain/m
 
 ## Reasoning history
 
-The hosted K-EXAONE 2.5 API always reasons and returns reasoning separately from final content. The provider exposes it on `AIMessage.additional_kwargs["reasoning_content"]` and includes it when an assistant message is sent back in later turns. Keep the original `AIMessage` in conversation history so reasoning and tool calls remain attached to their assistant turn.
+The hosted K-EXAONE API always reasons and returns reasoning separately from final content. The provider exposes it on `AIMessage.additional_kwargs["reasoning_content"]` and includes it when an assistant message is sent back in later turns. Keep the original `AIMessage` in conversation history so reasoning and tool calls remain attached to their assistant turn.
 
 ```python
 from langchain_core.messages import HumanMessage
@@ -143,13 +143,13 @@ You can pass additional Chat Completions fields with `model_kwargs` or per-call 
 
 When a returned EXAONE message is reused in history, edits to its LangChain `tool_calls` determine the next request. Provider-specific fields from matching original calls are retained. Response tool-call types other than function calls cannot be represented by this integration and are rejected.
 
-Use `tool_calls` for hosted EXAONE 2.5. The provider can also forward legacy `function_call` and `FunctionMessage` history to compatible endpoints.
+Use `tool_calls` for hosted K-EXAONE. The provider can also forward legacy `function_call` and `FunctionMessage` history to compatible endpoints.
 
 ## Configuration
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `model` | `k-exaone_v2.5` | EXAONE model ID |
+| `model` | `k-exaone` | EXAONE model ID |
 | `api_key` | `EXAONE_API_KEY` | API credential |
 | `base_url` | `https://api.exaone.ai/v1` | HTTP or HTTPS API base URL. |
 | `temperature` | `1.0` | Recommended EXAONE sampling value |
@@ -179,11 +179,11 @@ model = ChatEXAONE(
 
 The configured API key is sent to the selected endpoint; if omitted, it comes from `EXAONE_API_KEY`. For a server that does not require authentication, pass a placeholder such as `api_key="EMPTY"` rather than the hosted API key. HTTP does not encrypt credentials or conversation data; use HTTPS or a trusted transport.
 
-The default model's documented context window is 524,288 tokens. The selected endpoint validates its own input and output token budget.
+The default model's documented context window is 1,048,576 tokens. The selected endpoint validates its own input and output token budget.
 
 The provider retries HTTP 408, 429, 500, 502, 503, and 504 errors up to two times by default; set `max_retries=0` to disable retries. It uses a valid `Retry-After-Ms` delay first, falling back to `Retry-After`. If neither header is present, the first retry waits at least one second to respect the API's per-second rate limit; a `max_retry_delay` below one second disables that retry. It does not retry after streaming output has started.
 
-The default hosted K-EXAONE 2.5 API is text-only. For an already-running compatible EXAONE 4.5 endpoint, set `base_url`, `model`, and `api_key` to its connection details and use LangChain image content blocks:
+The default hosted K-EXAONE API is text-only. For an already-running compatible EXAONE 4.5 endpoint, set `base_url`, `model`, and `api_key` to its connection details and use LangChain image content blocks:
 
 ```python
 from langchain_core.messages import HumanMessage

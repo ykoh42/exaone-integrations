@@ -22,7 +22,7 @@ If `~/.deepagents` does not exist, create it with `mkdir -p ~/.deepagents`. Add 
 [models.providers.exaone]
 class_path = "langchain_exaone:ChatEXAONE"
 api_key_env = "EXAONE_API_KEY"
-models = ["k-exaone_v2.5"]
+models = ["k-exaone"]
 ```
 
 ## <span id="실행하기" aria-hidden="true"></span>Run the CLI
@@ -30,7 +30,7 @@ models = ["k-exaone_v2.5"]
 Run this command in the project directory:
 
 ```bash
-dcode --model exaone:k-exaone_v2.5
+dcode --model exaone:k-exaone
 ```
 
 For example, ask it to explain the project's main files, then ask a follow-up question. The agent can access files and run commands, so check your working directory and request.

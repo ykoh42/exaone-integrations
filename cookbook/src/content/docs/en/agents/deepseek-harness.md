@@ -19,7 +19,7 @@ Create an `exaone.dsh.yml` file in your project with the following configuration
 - id: agent-default-model
   config:
     provider: exaone
-    model: k-exaone_v2.5
+    model: k-exaone
 - id: session-title-llm
   disabled: true
 - id: llm-pi-ai
@@ -38,8 +38,8 @@ Create an `exaone.dsh.yml` file in your project with the following configuration
           chatTemplateKwargs:
             preserve_thinking: true
         models:
-          - id: k-exaone_v2.5
-            contextWindow: 524288
+          - id: k-exaone
+            contextWindow: 1048576
             reasoningEfforts:
               max: max
 ```

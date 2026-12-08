@@ -24,7 +24,7 @@ async def main() -> None:
     transport = Retry429Transport(httpx.AsyncHTTPTransport(verify=context))
     async with httpx.AsyncClient(transport=transport, event_hooks={'request': [probe.on_request]}, timeout=120) as client:
         model = OpenAIModel(
-            model_id='k-exaone_v2.5',
+            model_id='k-exaone',
             client=AsyncOpenAI(api_key=key, base_url='https://api.exaone.ai/v1', max_retries=0, http_client=client),
             params={'max_tokens': 512, 'extra_body': {'reasoning_effort': 'low', 'chat_template_kwargs': {'preserve_thinking': True}}},
         )

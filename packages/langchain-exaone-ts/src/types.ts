@@ -16,7 +16,7 @@ export interface ChatExaoneParams extends BaseChatModelParams {
   apiKey?: string;
   /** API base URL, including `/v1`. */
   baseUrl?: string;
-  /** EXAONE model ID. Defaults to `k-exaone_v2.5`. */
+  /** EXAONE model ID. Defaults to `k-exaone`. */
   model?: string;
   /** Sampling temperature. Omit to use the service default. */
   temperature?: number;

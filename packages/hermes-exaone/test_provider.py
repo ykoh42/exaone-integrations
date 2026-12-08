@@ -13,19 +13,21 @@ class ExaoneProfileTests(unittest.TestCase):
         self.assertIsNotNone(self.profile)
         self.transport = ChatCompletionsTransport()
 
-    def build(self, messages, **kwargs):
+    def build(self, messages, model="k-exaone", **kwargs):
         return self.transport.build_kwargs(
-            "k-exaone_v2.5", messages, None, provider_profile=self.profile,
+            model, messages, None, provider_profile=self.profile,
             base_url="https://api.exaone.ai/v1", **kwargs,
         )
 
     def test_reasoning_levels_and_preservation(self):
-        for effort in ("low", "medium", "high", "max"):
-            with self.subTest(effort=effort):
-                request = self.build([{"role": "user", "content": "hi"}],
-                                     reasoning_config={"enabled": True, "effort": effort})
-                self.assertEqual(request["reasoning_effort"], effort)
-                self.assertEqual(request["extra_body"]["chat_template_kwargs"], {"preserve_thinking": True})
+        for model in ("k-exaone", "k-exaone_v2.5"):
+            efforts = ("low", "medium", "high", "max") if model.endswith("v2.5") else ("low", "high", "max")
+            for effort in efforts:
+                with self.subTest(model=model, effort=effort):
+                    request = self.build([{"role": "user", "content": "hi"}], model=model,
+                                         reasoning_config={"enabled": True, "effort": effort})
+                    self.assertEqual(request["reasoning_effort"], effort)
+                    self.assertEqual(request["extra_body"]["chat_template_kwargs"], {"preserve_thinking": True})
 
     def test_explicit_template_override_and_no_unsupported_disable(self):
         request = self.build([{"role": "user", "content": "hi"}],
@@ -50,6 +52,8 @@ class ExaoneProfileTests(unittest.TestCase):
     def test_reasoning_picker_and_unrelated_provider(self):
         from hermes_cli.main_provider_setup import _main_model_reasoning_efforts
 
+        self.assertEqual(_main_model_reasoning_efforts("k-exaone", "exaone"),
+                         ["low", "high", "max"])
         self.assertEqual(_main_model_reasoning_efforts("k-exaone_v2.5", "exaone"),
                          ["low", "medium", "high", "max"])
         other = get_provider_profile("fireworks")

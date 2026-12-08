@@ -5,7 +5,7 @@ describe("EXAONE model profiles", () => {
   it("reports known capabilities without an invented output limit", () => {
     const profile = new ChatExaone({ apiKey: "synthetic" }).profile;
     expect(profile).toMatchObject({
-      maxInputTokens: 524_288, reasoningOutput: true,
+      maxInputTokens: 1_048_576, reasoningOutput: true,
       toolCalling: true, toolChoice: true,
       imageInputs: false, pdfInputs: false, audioInputs: false, videoInputs: false,
       imageUrlInputs: false, imageToolMessage: false, pdfToolMessage: false,
@@ -13,6 +13,12 @@ describe("EXAONE model profiles", () => {
     });
     expect(profile.maxOutputTokens).toBeUndefined();
     expect(profile.structuredOutput).toBeUndefined();
+  });
+
+  it("preserves the legacy model profile", () => {
+    const model = new ChatExaone({ apiKey: "synthetic", model: "k-exaone_v2.5" });
+    expect(model.model).toBe("k-exaone_v2.5");
+    expect(model.profile.maxInputTokens).toBe(524_288);
   });
 
   it("does not infer a profile for unknown models", () => {
@@ -40,8 +46,8 @@ describe("EXAONE model profiles", () => {
   it("does not share mutable profiles with callers or other instances", () => {
     const first = new ChatExaone({ apiKey: "synthetic" });
     first.profile.maxInputTokens = 4096;
-    expect(first.profile.maxInputTokens).toBe(524_288);
-    expect(new ChatExaone({ apiKey: "synthetic" }).profile.maxInputTokens).toBe(524_288);
+    expect(first.profile.maxInputTokens).toBe(1_048_576);
+    expect(new ChatExaone({ apiKey: "synthetic" }).profile.maxInputTokens).toBe(1_048_576);
     const profile = { fileMimeTypes: ["text/plain"] };
     const custom = new ChatExaone({ apiKey: "synthetic", profile });
     profile.fileMimeTypes.push("text/csv");

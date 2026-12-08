@@ -7,7 +7,7 @@ from pydantic_ai.providers.openai_compatible import OpenAICompatibleProvider
 from pydantic_ai.settings import ModelSettings
 
 model = OpenAIChatModel(
-    "k-exaone_v2.5",
+    "k-exaone",
     provider=OpenAICompatibleProvider(
         "exaone",
         base_url="https://api.exaone.ai/v1",

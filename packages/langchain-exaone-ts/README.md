@@ -39,14 +39,14 @@ Set `EXAONE_API_KEY` in the process environment or pass `apiKey` to `ChatExaone`
 
 | Option | Description | Default |
 | --- | --- | --- |
-| `model` | EXAONE model ID. | `k-exaone_v2.5` |
+| `model` | EXAONE model ID. | `k-exaone` |
 | `baseUrl` | HTTP or HTTPS Chat Completions API base URL, including `/v1`. | `https://api.exaone.ai/v1` |
 | `temperature`, `topP`, `topK` | Sampling settings. | Service defaults |
 | `maxTokens` | Maximum generated tokens. | Service default |
 | `frequencyPenalty`, `presencePenalty`, `seed` | Generation settings. | Service defaults |
 | `reasoningEffort` | Reasoning setting accepted by the selected endpoint. | Service default |
 | `preserveThinking` | Request preservation of earlier assistant reasoning in the model input. | `true` |
-| `enableThinking` | Set `chat_template_kwargs.enable_thinking` for compatible custom models. K-EXAONE 2.5 always reasons. | Service default |
+| `enableThinking` | Set `chat_template_kwargs.enable_thinking` for compatible custom models. K-EXAONE always reasons. | Service default |
 | `timeout` | Request timeout in milliseconds. | No provider-imposed timeout |
 | `maxRetries` | Retries for 408, 429, 500, 502, 503, and 504 responses. | `2` |
 | `baseRetryDelayMs`, `maxRetryDelayMs` | Retry backoff bounds. | `1000`, `60000` |
@@ -78,11 +78,11 @@ The default retry policy retries only before it has received a response. It uses
 
 `streamEvents()` exposes streamed `reasoning_content` through LangChain's typed reasoning stream and preserves text as a separate text stream.
 
-EXAONE API defaults and limits can change; see the [EXAONE K-EXAONE 2.5 API reference](https://docs.exaone.ai/ko/docs/k-exaone-2.5) and [rate limits](https://docs.exaone.ai/ko/docs/rate-limits).
+EXAONE API defaults and limits can change; see the [EXAONE K-EXAONE API reference](https://docs.exaone.ai/ko/docs/k-exaone-2.5) and [rate limits](https://docs.exaone.ai/ko/docs/rate-limits).
 
 ## Model profile
 
-`new ChatExaone().profile` provides LangChain's standard model profile for `k-exaone_v2.5`: a 524,288-token context budget, reasoning, tool calling and choice. Image, audio, video, and PDF inputs and non-text outputs are unsupported. The combined input and output, including reasoning, must fit within the context budget; no independent `maxOutputTokens` profile value is inferred.
+`new ChatExaone().profile` provides LangChain's standard model profile for `k-exaone`: a 1,048,576-token context budget, reasoning, tool calling and choice. Image, audio, video, and PDF inputs and non-text outputs are unsupported. The combined input and output, including reasoning, must fit within the context budget; no independent `maxOutputTokens` profile value is inferred.
 
 LangChain and Deep Agents can use this profile for context management and structured-output strategy selection. A custom endpoint or unknown model ID returns an empty profile. Pass `profile: {...}` to replace the defaults; `profile: {}` leaves capabilities unspecified. Profiles are copied on construction and access, and are not sent as API parameters.
 
@@ -165,7 +165,7 @@ The recovered assistant message includes `response_metadata.exaone_tool_call_rec
 
 LangChain can parse incomplete streamed JSON as valid tool arguments. If you dispatch tools yourself, reject `length` finishes and check the assembled `tool_call_chunks[].args` with `JSON.parse`.
 
-Use `tool_calls` for hosted EXAONE 2.5. The provider can also forward legacy `function_call` and `FunctionMessage` history to compatible endpoints.
+Use `tool_calls` for hosted K-EXAONE. The provider can also forward legacy `function_call` and `FunctionMessage` history to compatible endpoints.
 
 ## API compatibility
 
@@ -187,7 +187,7 @@ const message = new HumanMessage({ content: [
 const response = await model.invoke([message])
 ```
 
-User images support URLs and base64 data with an image MIME type; the provider sends text and image blocks in their original order. File IDs are unsupported. The default hosted K-EXAONE 2.5 model is text-only.
+User images support URLs and base64 data with an image MIME type; the provider sends text and image blocks in their original order. File IDs are unsupported. The default hosted K-EXAONE model is text-only.
 
 See the [compatibility matrix](https://github.com/ykoh42/exaone-integrations/blob/main/COMPATIBILITY.md#known-server-side-observations) for server options and known limitations.
 

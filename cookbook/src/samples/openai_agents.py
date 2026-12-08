@@ -11,7 +11,7 @@ from agents import (
 )
 from openai import AsyncOpenAI
 
-MODEL = "k-exaone_v2.5"
+MODEL = "k-exaone"
 
 
 @function_tool

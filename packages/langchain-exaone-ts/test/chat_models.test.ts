@@ -518,7 +518,7 @@ describe("ChatExaone", () => {
   });
 
   it("retains the hosted default context limit", () => {
-    expect(() => new ChatExaone({ apiKey: "synthetic", maxTokens: 524_289 })).toThrow(/context limit|cannot exceed/);
+    expect(() => new ChatExaone({ apiKey: "synthetic", maxTokens: 1_048_577 })).toThrow(/context limit|cannot exceed/);
   });
 
   it("keeps the API key out of model inspection and API errors", async () => {

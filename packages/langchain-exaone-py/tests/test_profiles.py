@@ -12,14 +12,14 @@ from langchain_exaone import ChatEXAONE
 def test_known_profile_and_unsupported_modalities() -> None:
     profile = ChatEXAONE(api_key="synthetic").profile
     assert profile is not None
-    assert profile["max_input_tokens"] == 524_288
+    assert profile["max_input_tokens"] == 1_048_576
     assert profile["text_inputs"] and profile["text_outputs"]
     assert profile["reasoning_output"] and profile["tool_calling"]
     assert profile["tool_choice"]
     if "tool_call_streaming" in ModelProfile.__annotations__:
         assert profile["tool_call_streaming"]
     if "reasoning_effort_levels" in ModelProfile.__annotations__:
-        assert profile["reasoning_effort_levels"] == ["low", "medium", "high", "max"]
+        assert profile["reasoning_effort_levels"] == ["low", "high", "max"]
     if "reasoning_effort_default" in ModelProfile.__annotations__:
         assert profile["reasoning_effort_default"] == "max"
     assert profile["temperature"] is True
@@ -68,10 +68,10 @@ def test_default_profiles_are_not_shared_between_instances() -> None:
     first = ChatEXAONE(api_key="synthetic")
     second = ChatEXAONE(api_key="synthetic")
     first.profile["max_input_tokens"] = 4096
-    assert second.profile["max_input_tokens"] == 524_288
+    assert second.profile["max_input_tokens"] == 1_048_576
     if "reasoning_effort_levels" in ModelProfile.__annotations__:
         first.profile["reasoning_effort_levels"].append("custom")
-        assert second.profile["reasoning_effort_levels"] == ["low", "medium", "high", "max"]
+        assert second.profile["reasoning_effort_levels"] == ["low", "high", "max"]
 
 
 def test_default_profile_only_includes_fields_supported_by_installed_langchain(monkeypatch) -> None:
@@ -86,7 +86,7 @@ def test_default_profile_only_includes_fields_supported_by_installed_langchain(m
         warnings.simplefilter("error", UserWarning)
         profile = ChatEXAONE(api_key="synthetic").profile
 
-    assert profile == {"max_input_tokens": 524_288, "reasoning_output": True, "tool_calling": True}
+    assert profile == {"max_input_tokens": 1_048_576, "reasoning_output": True, "tool_calling": True}
 
 
 def test_profile_is_not_sent_as_an_api_parameter() -> None:
@@ -111,3 +111,9 @@ def test_profile_is_not_sent_as_an_api_parameter() -> None:
         assert model.invoke("Hello.").text == "Hello."
     assert "profile" not in bodies[0]
     assert "max_input_tokens" not in bodies[0]
+
+
+def test_legacy_model_profile_is_preserved() -> None:
+    model = ChatEXAONE(model="k-exaone_v2.5", api_key="synthetic")
+    assert model.model == "k-exaone_v2.5"
+    assert model.profile["max_input_tokens"] == 524_288

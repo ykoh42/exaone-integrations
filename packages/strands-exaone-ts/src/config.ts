@@ -4,7 +4,7 @@ import { validateRetryConfig } from './retry.js'
 const MANAGED_PARAMS = new Set(['model', 'messages', 'stream', 'tools', 'tool_choice'])
 
 export function isHostedDefault(config: ExaoneModelConfig): boolean {
-  return (config.modelId ?? 'k-exaone_v2.5') === 'k-exaone_v2.5' &&
+  return ['k-exaone', 'k-exaone_v2.5'].includes(config.modelId ?? 'k-exaone') &&
     (config.baseURL ?? 'https://api.exaone.ai/v1').replace(/\/+$/, '') === 'https://api.exaone.ai/v1'
 }
 
@@ -74,8 +74,9 @@ function validateLimits(config: ExaoneModelConfig): void {
   if (config.maxTokens !== undefined && (!Number.isInteger(config.maxTokens) || config.maxTokens < 0)) {
     throw new TypeError('maxTokens must be a non-negative integer')
   }
-  if (isHostedDefault(config) && (config.maxTokens ?? 0) > 524_288) {
-    throw new RangeError('maxTokens cannot exceed the EXAONE context limit of 524288')
+  const contextLimit = config.modelId === 'k-exaone_v2.5' ? 524_288 : 1_048_576
+  if (isHostedDefault(config) && (config.maxTokens ?? 0) > contextLimit) {
+    throw new RangeError('maxTokens cannot exceed the EXAONE context limit of ' + contextLimit)
   }
   if (config.contextWindowLimit !== undefined && (!Number.isInteger(config.contextWindowLimit) || config.contextWindowLimit <= 0)) {
     throw new TypeError('contextWindowLimit must be a positive integer')
