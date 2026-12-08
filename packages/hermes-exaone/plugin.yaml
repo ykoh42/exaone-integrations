@@ -1,6 +1,6 @@
 name: exaone-provider
 kind: model-provider
-version: 0.1.0
+version: 0.2.0
 description: K-EXAONE models through the EXAONE API Platform
 author: ykoh42
 requires_hermes: ">=0.23.3"
