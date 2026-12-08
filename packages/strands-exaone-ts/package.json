@@ -1,6 +1,6 @@
 {
   "name": "strands-exaone",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "EXAONE model provider for Strands Agents",
   "type": "module",
   "files": [
@@ -81,8 +81,8 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@strands-agents/harness": "~0.6.0",
-    "@strands-agents/sdk": "1.27.0",
+    "@strands-agents/harness": "~0.7.0",
+    "@strands-agents/sdk": "1.28.0",
     "typescript": "~7.0.2",
     "zod": "^4.6.6"
   },

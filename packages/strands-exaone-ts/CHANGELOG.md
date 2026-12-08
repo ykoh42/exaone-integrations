@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+- Use `k-exaone` as the hosted default and report its 1,048,576-token context budget. Existing explicit `k-exaone_v2.5` configurations remain supported.
+
 ## 0.2.2 (2026-11-25)
 
 - Update the Harness examples for Strands SDK 1.26 and Harness 0.5, and the CLI example for Strands CLI 0.4.

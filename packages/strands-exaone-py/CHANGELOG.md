@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+- Use `k-exaone` as the hosted default and report its 1,048,576-token context budget. Existing explicit `k-exaone_v2.5` configurations remain supported.
+
 ## 0.2.4 (2026-11-30)
 
 - Import the model base class from the public Strands SDK namespace.
