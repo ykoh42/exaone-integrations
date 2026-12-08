@@ -165,7 +165,10 @@ def _validate_numbers(config: dict[str, Any]) -> None:
 
 
 def _is_hosted_default(config: dict[str, Any]) -> bool:
-    return config["model_id"] in {"k-exaone", "k-exaone_v2.5"} and config["base_url"].rstrip("/") == "https://api.exaone.ai/v1"
+    return (
+        config["model_id"] in {"k-exaone", "k-exaone_v2.5"}
+        and config["base_url"].rstrip("/") == "https://api.exaone.ai/v1"
+    )
 
 
 def _validate_sampling_numbers(config: dict[str, Any]) -> None:
@@ -191,11 +194,7 @@ def _validate_token_limits(config: dict[str, Any]) -> None:
     if config.get("max_tokens") is not None and config["max_tokens"] < 0:
         raise ValueError("max_tokens cannot be negative")
     context_limit = MAX_CONTEXT_TOKENS if config["model_id"] == "k-exaone" else 524_288
-    if (
-        config.get("max_tokens") is not None
-        and config["max_tokens"] > context_limit
-        and _is_hosted_default(config)
-    ):
+    if config.get("max_tokens") is not None and config["max_tokens"] > context_limit and _is_hosted_default(config):
         raise ValueError(f"max_tokens cannot exceed the EXAONE context limit of {context_limit}")
     if config.get("context_window_limit") is not None and config["context_window_limit"] <= 0:
         raise ValueError("context_window_limit must be a positive integer")

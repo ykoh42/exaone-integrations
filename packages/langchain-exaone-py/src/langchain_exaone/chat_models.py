@@ -86,7 +86,10 @@ def _new_metadata_fields(value: Mapping[str, Any], seen: dict[str, Any]) -> dict
 
 
 def _is_hosted_default(data: Mapping[str, Any]) -> bool:
-    return data.get("model") in {"k-exaone", "k-exaone_v2.5"} and data.get("base_url", "").rstrip("/") == "https://api.exaone.ai/v1"
+    return (
+        data.get("model") in {"k-exaone", "k-exaone_v2.5"}
+        and data.get("base_url", "").rstrip("/") == "https://api.exaone.ai/v1"
+    )
 
 
 class ExaoneAPIError(Exception):
