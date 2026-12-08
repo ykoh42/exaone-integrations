@@ -6,7 +6,7 @@ import warnings
 import httpx
 from langchain_core.language_models.model_profile import ModelProfile
 
-from langchain_exaone import ChatEXAONE
+from langchain_exaone import ChatEXAONE, _profiles
 
 
 def test_known_profile_and_unsupported_modalities() -> None:
@@ -77,9 +77,17 @@ def test_default_profiles_are_not_shared_between_instances() -> None:
 def test_default_profile_only_includes_fields_supported_by_installed_langchain(monkeypatch) -> None:
     supported = {"max_input_tokens", "reasoning_output", "tool_calling"}
     monkeypatch.setattr(
-        ModelProfile,
-        "__annotations__",
-        {key: value for key, value in ModelProfile.__annotations__.items() if key in supported},
+        _profiles,
+        "ModelProfile",
+        type(
+            "SupportedModelProfile",
+            (),
+            {
+                "__annotations__": {
+                    key: value for key, value in ModelProfile.__annotations__.items() if key in supported
+                }
+            },
+        ),
     )
 
     with warnings.catch_warnings():
