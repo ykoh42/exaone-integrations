@@ -33,7 +33,7 @@ npm install -g @kilocode/cli
           "tool_call": true,
           "reasoning": true,
           "interleaved": {"field": "reasoning_content"},
-          "limit": {"context": 1048576, "output": 1048576},
+          "limit": {"context": 1048576, "output": 32000},
           "options": {
             "reasoningEffort": "max",
             "temperature": 1.0,
@@ -46,6 +46,8 @@ npm install -g @kilocode/cli
   }
 }
 ```
+
+출력 예산은 Kilo의 기본값인 32,000토큰으로 설정합니다. 입력 토큰과 출력 예산의 합은 1,048,576토큰을 넘을 수 없습니다.
 
 ## <span id="run-kilo" aria-hidden="true"></span>실행하기
 

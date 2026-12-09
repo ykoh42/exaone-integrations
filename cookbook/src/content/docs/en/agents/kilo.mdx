@@ -33,7 +33,7 @@ Add these settings to `.config/kilo/kilo.jsonc` in your home directory. If you a
           "tool_call": true,
           "reasoning": true,
           "interleaved": {"field": "reasoning_content"},
-          "limit": {"context": 1048576, "output": 1048576},
+          "limit": {"context": 1048576, "output": 32000},
           "options": {
             "reasoningEffort": "max",
             "temperature": 1.0,
@@ -46,6 +46,8 @@ Add these settings to `.config/kilo/kilo.jsonc` in your home directory. If you a
   }
 }
 ```
+
+The output budget is set to Kilo's default of 32,000 tokens. Input tokens plus the output budget must not exceed 1,048,576 tokens.
 
 ## <span id="실행하기" aria-hidden="true"></span>Run Kilo
 
