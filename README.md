@@ -2,7 +2,7 @@
 
 Community-maintained providers for the EXAONE Chat Completions API. They preserve EXAONE reasoning history and expose model capabilities and token usage through Strands, LangChain, and Hermes.
 
-Find agent and framework setup guides in the [EXAONE Cookbook](https://ykoh42.github.io/exaone-integrations/).
+Set up K-EXAONE with OpenCode, Hermes Agent, LangChain, or Strands in the community EXAONE Cookbook: [English guides](https://ykoh42.github.io/exaone-integrations/en/) · [한국어 가이드](https://ykoh42.github.io/exaone-integrations/).
 
 ## Get started
 
