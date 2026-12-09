@@ -2,6 +2,8 @@
 
 Use the EXAONE Chat Completions API as a model provider for [Strands Agents](https://strandsagents.com/). This community-maintained package is not affiliated with LG AI Research or the Strands Agents project.
 
+See the [Strands Agents guide in the EXAONE Cookbook](https://ykoh42.github.io/exaone-integrations/en/frameworks/strands/) for a Python tool-calling example.
+
 ## API key
 
 Get a key from the [EXAONE API Platform](https://docs.exaone.ai/en/docs/overview) and set it in your environment. See the [setup guide](https://github.com/ykoh42/exaone-integrations/blob/main/guides/getting-started.md#set-your-api-key) for Windows PowerShell.

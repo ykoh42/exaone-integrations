@@ -4,6 +4,8 @@ Use the EXAONE Chat Completions API with LangChain.js. This community-maintained
 
 See the [changelog](CHANGELOG.md) for release notes.
 
+For setup guides across frameworks, see the [EXAONE Cookbook](https://ykoh42.github.io/exaone-integrations/en/).
+
 ## API key
 
 Get a key from the [EXAONE API Platform](https://docs.exaone.ai/en/docs/overview) and set it in your environment. See the [setup guide](https://github.com/ykoh42/exaone-integrations/blob/main/guides/getting-started.md#set-your-api-key) for Windows PowerShell.

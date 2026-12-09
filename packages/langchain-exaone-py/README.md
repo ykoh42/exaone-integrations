@@ -4,6 +4,8 @@ This community-maintained package connects LangChain chat models to the K-EXAONE
 
 It implements LangChain's `BaseChatModel` interface and supports synchronous and asynchronous calls, streaming, tool calls, structured-output binding, usage metadata, and EXAONE reasoning history.
 
+See the [LangChain guide in the EXAONE Cookbook](https://ykoh42.github.io/exaone-integrations/en/frameworks/langchain/) for a Python tool-calling example.
+
 ## API key
 
 Get a key from the [EXAONE API Platform](https://docs.exaone.ai/en/docs/overview) and set it in your environment. See the [setup guide](https://github.com/ykoh42/exaone-integrations/blob/main/guides/getting-started.md#set-your-api-key) for Windows PowerShell.

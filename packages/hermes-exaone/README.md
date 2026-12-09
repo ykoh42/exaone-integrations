@@ -9,3 +9,5 @@ The K-EXAONE profile preserves reasoning across turns and passes Hermes reasonin
 Requests, including conversation content, tool schemas, and the API key, go to the configured EXAONE endpoint. This project is not affiliated with LG AI Research.
 
 See the [EXAONE API documentation](https://docs.exaone.ai/en/docs/k-exaone-2.5) for model behavior and platform terms.
+
+See the [Hermes Agent guide in the EXAONE Cookbook](https://ykoh42.github.io/exaone-integrations/en/agents/hermes/) for setup options.
