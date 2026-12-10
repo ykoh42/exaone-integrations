@@ -1,65 +1,93 @@
 ---
 title: Hermes Agent
-description: Connect EXAONE to Hermes Agent.
+description: Connect EXAONE to Hermes Agent and Desktop.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Connect EXAONE to Hermes Agent and ask it to work from your terminal.
+Use EXAONE with Hermes Agent from the terminal or Desktop.
 
 ## <span id="준비하기" aria-hidden="true"></span>Prerequisites
 
-Set your [EXAONE API key](../../getting-started/) and follow the [Hermes installation guide](https://hermes-agent.nousresearch.com/docs/getting-started/installation).
+Get an [EXAONE API key](../../getting-started/) and install Hermes.
+
+<Tabs>
+<TabItem label="Desktop">
+
+Follow the [Hermes Desktop installation guide](https://hermesagent.com/docs/user-guide/desktop) and open the app once. On Linux, follow the official source installation instructions and run `hermes desktop`.
+
+</TabItem>
+<TabItem label="Terminal">
 
 <Tabs syncKey="os">
 <TabItem label="macOS / Linux / WSL">
 
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 </TabItem>
 <TabItem label="Windows">
 
 ```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 ```
 
-On Windows, open a new PowerShell window after installation and set the API key again.
+Open a new PowerShell window after installation.
+
+</TabItem>
+</Tabs>
 
 </TabItem>
 </Tabs>
 
 ## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
 
-Install the EXAONE provider from the Hermes plugin catalog.
+Install the EXAONE provider from a terminal and configure your API key. In the settings prompt, select `EXAONE_API_KEY` and enter your key.
 
 ```bash
-hermes plugins install exaone-provider
+hermes plugins install ykoh42/hermes-exaone-provider --ref e2304d61942e058c53faefdb7f9b332d8f597fa8 --enable
+hermes plugins config exaone-provider
 ```
 
-```bash
-hermes model
-```
-
-Select **EXAONE API Platform** and `k-exaone_v2.5`. When prompted for reasoning effort, select `max`.
+If you already have the EXAONE provider installed, add `--force` to the first command. Desktop and the terminal share settings within the same Hermes environment. On Windows, native Windows and WSL use separate environments; configure the one you intend to use.
 
 <span id="reduce-title-generation-requests" aria-hidden="true"></span><span id="제목-생성-요청-줄이기" aria-hidden="true"></span>
 
-After choosing the model, run this command to skip the extra title request and avoid overlapping it with the first chat request.
+Apply the following setting to prevent the title-improvement request from overlapping with the first chat request. The title is derived from the first message.
 
 ```bash
 hermes config set auxiliary.title_generation.model_upgrade_enabled false
+hermes model
 ```
+
+Select **EXAONE API Platform** and `k-exaone`. When prompted for reasoning effort, select `max`.
 
 ## <span id="실행하기" aria-hidden="true"></span>Run Hermes
 
-Run `hermes` in your working directory. For example, ask it to explain the project's main files and structure.
+<Tabs>
+<TabItem label="Desktop">
+
+Apply the settings by restarting the gateway from your terminal, then reopen Desktop.
+
+```bash
+hermes gateway restart
+```
+
+Open a new chat and confirm the model is `k-exaone` and reasoning effort is **Max**.
+
+</TabItem>
+<TabItem label="Terminal">
+
+Run `hermes` from your working directory.
 
 ```bash
 hermes
 ```
 
-Hermes can access files and run commands, so check your working directory and request.
+</TabItem>
+</Tabs>
+
+For example, ask Hermes to explain the project's main files and structure.
 
 [Official EXAONE agent guide](https://docs.exaone.ai/en/docs/agent-start)
