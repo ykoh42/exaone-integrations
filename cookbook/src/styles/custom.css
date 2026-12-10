@@ -70,9 +70,14 @@ html[data-theme='dark'] .hero .actions > span:first-child > a:hover {
 }
 
 [data-nova-code-container] > pre {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+[data-nova-code-container][data-nova-code-title] > pre {
   grid-column: 1 / -1;
   grid-row: 2;
-  min-width: 0;
 }
 
 [data-nova-code-container][data-nova-code-title] > div:first-child {
@@ -85,6 +90,7 @@ html[data-theme='dark'] .hero .actions > span:first-child > a:hover {
 .cookbook-copy-button {
   grid-column: 2;
   grid-row: 1;
+  align-self: start;
   display: flex;
   align-items: center;
   justify-content: center;
