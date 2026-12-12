@@ -20,7 +20,7 @@ export default defineConfig({
       plugins: [nova({ nav: navigation })],
       components: {
         Header: './src/components/Header.astro',
-        Search: './src/components/Search.astro',
+        Search: './src/components/CookbookSearch.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       customCss: ['./src/styles/custom.css'],
