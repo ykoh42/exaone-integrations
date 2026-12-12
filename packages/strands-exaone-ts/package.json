@@ -84,7 +84,7 @@
     "@strands-agents/harness": "~0.7.0",
     "@strands-agents/sdk": "1.28.0",
     "typescript": "~7.0.2",
-    "zod": "^4.6.6"
+    "zod": "^4.6.7"
   },
   "license": "MIT"
 }

@@ -6,7 +6,7 @@ This example uses the community-maintained `langchain-exaone` provider.
 
 ## Setup
 
-Use the Node.js version in the repository's `.node-version` and npm 11.20.0. Build the provider from the repository root, then install the example's dependencies:
+Use the Node.js version in the repository's `.node-version` and npm 12.2.3. Build the provider from the repository root, then install the example's dependencies:
 
 ```bash
 npm ci

@@ -4,7 +4,7 @@ Run a prompt with the EXAONE provider and Strands Harness. File reading is off u
 
 ## Setup
 
-The provider runs on Node.js 22 or newer. For this checkout, use the Node.js version in `.node-version` and npm 11.20.0. The published `strands-exaone` package is available on npm; this example installs the local checkout so you can test source changes:
+The provider runs on Node.js 22 or newer. For this checkout, use the Node.js version in `.node-version` and npm 12.2.3. The published `strands-exaone` package is available on npm; this example installs the local checkout so you can test source changes:
 
 ```bash
 npm ci

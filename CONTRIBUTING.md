@@ -4,7 +4,7 @@ This repository contains independently installable Python and TypeScript provide
 
 ## Development setup
 
-Use Python 3.10 or newer, uv for the LangChain Python lockfile, the Node.js version in `.node-version`, and npm 11.20.0. The npm version supports this repository's install-script settings. Create and activate a Python virtual environment, then install the Strands development dependencies:
+Use Python 3.10 or newer, uv for the LangChain Python lockfile, the Node.js version in `.node-version`, and npm 12.2.3. The npm version supports this repository's install-script settings. Create and activate a Python virtual environment, then install the Strands development dependencies:
 
 ```bash
 python -m pip install -e './packages/strands-exaone-py[dev]'

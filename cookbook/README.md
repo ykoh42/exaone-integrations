@@ -1,6 +1,6 @@
 # EXAONE Cookbook
 
-Astro, Starlight, Starlight Nova로 만든 EXAONE 예제 사이트입니다. Node.js 24를 사용합니다.
+Astro, Starlight, Starlight Nova로 만든 EXAONE 예제 사이트입니다. Node.js 26 LTS를 사용합니다.
 
 ```sh
 npm ci

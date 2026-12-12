@@ -93,9 +93,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: 0.13.7
+          version: 0.13.15
           enable-cache: true
           cache-dependency-glob: uv.lock
           working-directory: packages/langchain-exaone-py
@@ -137,9 +137,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: 0.13.7
+          version: 0.13.15
       - name: Test the built package with the latest compatible LangChain versions
         run: |
           uv build --wheel --directory packages/langchain-exaone-py --out-dir "$RUNNER_TEMP/langchain-latest-dist"
@@ -181,9 +181,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.10'
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: 0.13.7
+          version: 0.13.15
       - name: Build an isolated package with synthetic environment files
         env:
           PACKAGE: ${{ matrix.package }}
@@ -297,18 +297,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['22.18.0', '24', '26']
-        harness-version: ['0.1.1', '0.6.0']
+        node-version: ['22.22.2', '24', '26']
+        harness-version: ['0.1.1', '0.7.0']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - run: npm ci
       - if: matrix.harness-version == '0.1.1'
         run: npm install --no-save --workspace=strands-exaone @strands-agents/sdk@1.24.0 @strands-agents/harness@0.1.1
@@ -349,11 +349,11 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ inputs.ref }}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22.18.0'
+          node-version: '22.22.2'
           cache: npm
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - run: npm ci
       - run: npm run build --workspace=${{ matrix.provider }}
       - working-directory: ${{ matrix.directory }}
@@ -385,11 +385,11 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: npm
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - run: npm ci
       - name: Install the SDK, Harness, and Zod in an independent dependency tree
         run: |
@@ -423,18 +423,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['22.18.0', '24']
+        node-version: ['22.22.2', '24']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
           cache-dependency-path: packages/strands-exaone-ts/package-lock.json
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - name: Copy the package outside the repository
         run: cp -R packages/strands-exaone-ts "$RUNNER_TEMP/strands-exaone-source"
       - working-directory: ${{ runner.temp }}/strands-exaone-source
@@ -499,18 +499,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['22.18.0', '24']
+        node-version: ['22.22.2', '24']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
           cache-dependency-path: packages/langchain-exaone-ts/package-lock.json
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - name: Copy the package outside the repository
         run: cp -R packages/langchain-exaone-ts "$RUNNER_TEMP/langchain-exaone-source"
       - working-directory: ${{ runner.temp }}/langchain-exaone-source
@@ -572,7 +572,7 @@ jobs:
           }
           NODE
       - name: Verify minimum @langchain/core peer dependency
-        if: matrix.node-version == '22.18.0'
+        if: matrix.node-version == '22.22.2'
         working-directory: ${{ runner.temp }}/langchain-exaone-source
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
@@ -599,10 +599,10 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - name: Test with the latest compatible LangChain versions
         run: |
           cp -R packages/langchain-exaone-ts "$RUNNER_TEMP/langchain-latest-source"
@@ -627,13 +627,13 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - run: npm ci
       - run: npm pack --workspace=langchain-exaone --pack-destination "$RUNNER_TEMP"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20.3.0'
       - name: Test the provider on the minimum Node.js version
@@ -669,13 +669,13 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - run: npm install --global npm@11.20.0
+      - run: npm install --global npm@12.2.3
       - run: npm ci
       - run: npm pack --workspace=strands-exaone --pack-destination "$RUNNER_TEMP"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22.0.0'
       - name: Test the package and fixtures on the minimum Node.js version

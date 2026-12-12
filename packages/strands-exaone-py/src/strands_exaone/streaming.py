@@ -295,15 +295,19 @@ class StreamDecoder:
         if self.active is not None:
             yield {"contentBlockStop": {}}
             self.active = None
-        if self.refusal and not self.has_non_whitespace_content:
-            if self.tools:
-                raise ExaoneError("EXAONE returned refusal text together with tool calls")
-            yield from self._switch("text")
-            yield {"contentBlockDelta": {"delta": {"text": self.refusal}}}
-            yield {"contentBlockStop": {}}
-            self.active = None
+        yield from self._refusal_events()
         yield from self._tool_events(truncated=self.finish_reason == "length", secret=secret)
         yield {"messageStop": {"stopReason": "tool_use" if named_tool_stop else reasons[self.finish_reason]}}
+
+    def _refusal_events(self) -> Iterator[dict[str, Any]]:
+        if not self.refusal or self.has_non_whitespace_content:
+            return
+        if self.tools:
+            raise ExaoneError("EXAONE returned refusal text together with tool calls")
+        yield from self._switch("text")
+        yield {"contentBlockDelta": {"delta": {"text": self.refusal}}}
+        yield {"contentBlockStop": {}}
+        self.active = None
 
     def recovery_messages(self, error: MalformedToolCallError) -> list[dict[str, Any]]:
         assistant = {
