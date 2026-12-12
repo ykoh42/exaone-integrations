@@ -43,12 +43,13 @@ Open a new PowerShell window after installation.
 
 ## <span id="exaone-연결하기" aria-hidden="true"></span>Connect EXAONE
 
-Install the EXAONE provider from a terminal and configure your API key. In the settings prompt, select `EXAONE_API_KEY` and enter your key.
+Install the EXAONE provider from a terminal and enter your API key when prompted for `EXAONE_API_KEY`.
 
 ```bash
 hermes plugins install exaone-provider --enable
-hermes plugins config exaone-provider
 ```
+
+If you skipped the prompt or need to change the key, run `hermes plugins config exaone-provider`.
 
 For Desktop, run the commands in the same Hermes environment. Native Windows and WSL are separate.
 

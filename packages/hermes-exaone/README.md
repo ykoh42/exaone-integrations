@@ -2,7 +2,7 @@
 
 A community-maintained model provider for using the EXAONE API Platform with Hermes Agent.
 
-Install with `hermes plugins install exaone-provider --enable`, then run `hermes plugins config exaone-provider` and enter your API key. Run `hermes model` and select **EXAONE API Platform** → `k-exaone`. The provider uses `https://api.exaone.ai/v1` by default. `EXAONE_BASE_URL` can override the endpoint.
+Install with `hermes plugins install exaone-provider --enable` and enter your API key when prompted. If you skipped the prompt or need to change the key, run `hermes plugins config exaone-provider`. Run `hermes model` and select **EXAONE API Platform** → `k-exaone`. The provider uses `https://api.exaone.ai/v1` by default. `EXAONE_BASE_URL` can override the endpoint.
 
 The K-EXAONE profile preserves reasoning across turns and passes Hermes reasoning levels to the API. The API supports `low`, `high`, and `max`; it always reasons, so selecting off does not disable reasoning. Sampling defaults are supplied by the API unless changed in Hermes.
 
