@@ -62,7 +62,7 @@ Enable recovery if malformed tool arguments interrupt your agent runs. The examp
 .venv/bin/python tools.py --recover-tool-calls
 ```
 
-The flag registers `recover_tool_calls` on the Harness agent's `InvokeModelStage`. It can request one correction for eligible invalid JSON before response output is delivered. See the [provider's recovery options](../../README.md#tool-call-recovery).
+The flag enables `ToolCallRecoveryPlugin`. It can request one correction for eligible invalid JSON before response output is delivered. See the [provider's recovery options](../../README.md#tool-call-recovery).
 
 ## Custom endpoint (optional)
 

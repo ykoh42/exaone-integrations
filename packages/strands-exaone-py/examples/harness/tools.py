@@ -3,11 +3,10 @@
 import argparse
 
 from strands import tool
-from strands.middleware import InvokeModelStage
 from strands_harness import create_harness
 
 from strands_exaone import ExaoneModel, ExaoneRetryStrategy
-from strands_exaone.recovery import recover_tool_calls
+from strands_exaone.recovery import ToolCallRecoveryPlugin
 
 
 @tool
@@ -28,14 +27,13 @@ def main() -> None:
         tools=[get_ticket],
         builtin_tools={"*": False},
         builtin_plugins=[],
+        plugins=[ToolCallRecoveryPlugin()] if args.recover_tool_calls else [],
         session=False,
         memory=False,
         skills=False,
         caching=False,
         callback_handler=None,
     )
-    if args.recover_tool_calls:
-        agent.add_middleware(InvokeModelStage, recover_tool_calls)
     for prompt in ["Use get_ticket to check DEMO-42.", "Who owns that ticket? Answer in Korean."]:
         result = agent(prompt)
         for block in result.message["content"]:

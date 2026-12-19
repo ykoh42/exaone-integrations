@@ -7,10 +7,12 @@ from typing import Any
 
 import httpx
 import pytest
-from harness_support import chunk, events, response
+from harness_support import chunk, events, response, tool_delta
+from strands import tool
 from strands_harness import create_harness
 
 from strands_exaone import ExaoneModel
+from strands_exaone.recovery import ToolCallRecoveryPlugin
 
 
 async def test_harness_builtin_tools_with_synthetic_responses(tmp_path: Any) -> None:
@@ -248,6 +250,64 @@ async def test_harness_subagent_uses_same_mock_provider() -> None:
         for request in requests[1:]
         for message in request["messages"]
     )
+
+
+async def test_recovery_plugin_corrects_parent_and_child_once() -> None:
+    executions: list[int] = []
+    requests: list[dict[str, Any]] = []
+
+    @tool
+    def record(value: int) -> str:
+        """Record a synthetic value."""
+        executions.append(value)
+        return "recorded"
+
+    task = json.dumps({"task": "Record 42", "tools": ["record"]})
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        requests.append(body)
+        parent = any(item["function"]["name"] == "subagent" for item in body["tools"])
+        if body.get("tool_choice"):
+            delta = (
+                tool_delta("fixed_delegate", "subagent", task)
+                if parent
+                else tool_delta("fixed_child", "record", '{"value":42}')
+            )
+        elif any(message["role"] == "tool" for message in body["messages"]):
+            return response(events(chunk({"content": "Finished."}), chunk(finish="stop")))
+        elif parent:
+            delta = tool_delta("delegate", "subagent", task[:-1])
+        else:
+            delta = tool_delta("child", "record", '{"value":42,}')
+        return response(events(chunk(delta), chunk(finish="tool_calls")))
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        agent = create_harness(
+            model=ExaoneModel(api_key="fixture", http_client=client),
+            plugins=[ToolCallRecoveryPlugin()],
+            tools=[record],
+            builtin_tools=["subagent"],
+            builtin_plugins=[],
+            session=False,
+            memory=False,
+            skills=False,
+            caching=False,
+            callback_handler=None,
+            retry_strategy=None,
+        )
+        await agent.invoke_async("Delegate recording 42.")
+
+    assert executions == [42]
+    assert [body["tool_choice"] for body in requests if body.get("tool_choice")] == [
+        {"type": "function", "function": {"name": name}} for name in ("subagent", "record")
+    ]
+    results = [
+        body["messages"][-1]["tool_call_id"]
+        for body in requests
+        if not body.get("tool_choice") and body["messages"][-1]["role"] == "tool"
+    ]
+    assert results.count("child") == results.count("delegate") == 1
 
 
 async def test_harness_web_fetch_with_synthetic_page_and_summarizer(monkeypatch: Any) -> None:

@@ -206,7 +206,19 @@ Handle validation failures through Strands' structured-output contract; the prov
 
 ## Tool-call recovery
 
-Use this optional middleware when malformed JSON tool arguments interrupt agent runs. The provider works without this middleware. The [Harness tool example](examples/harness/#optional-tool-call-recovery) enables recovery with `--recover-tool-calls`. To enable it on the Harness agent from the quick start, register it before invoking the agent:
+For recovery on both the parent and its built-in Harness subagents, pass the optional plugin when creating the harness:
+
+```python
+from strands_harness import create_harness
+from strands_exaone import ExaoneModel
+from strands_exaone.recovery import ToolCallRecoveryPlugin
+
+agent = create_harness(model=ExaoneModel(), plugins=[ToolCallRecoveryPlugin()])
+```
+
+The plugin registers recovery on each agent the Harness initializes with it. It does not change retry policies. The [Harness tool example](examples/harness/#optional-tool-call-recovery) enables it with `--recover-tool-calls`.
+
+For recovery on a single agent, register the middleware directly instead:
 
 ```python
 from strands.middleware import InvokeModelStage
