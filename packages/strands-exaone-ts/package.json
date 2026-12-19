@@ -1,6 +1,6 @@
 {
   "name": "strands-exaone",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "EXAONE model provider for Strands Agents",
   "type": "module",
   "files": [
