@@ -19,7 +19,7 @@ export EXAONE_API_KEY='your-api-key'
 Use Python 3.11 or newer for Deep Agents.
 
 ```bash
-python -m pip install langchain-exaone 'deepagents~=0.7.49'
+python -m pip install langchain-exaone 'deepagents~=0.7.53'
 ```
 
 ```python

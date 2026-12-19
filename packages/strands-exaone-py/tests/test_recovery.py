@@ -10,7 +10,8 @@ import httpx
 import pytest
 from strands import Agent, tool
 from strands.middleware import InvokeModelStage
-from strands.session.file_session_manager import FileSessionManager
+from strands.session.snapshot_session_manager import SnapshotSessionManager
+from strands.storage.local_file_storage import LocalFileStorage
 from strands.types.exceptions import EventLoopException, MaxTokensReachedException
 
 from strands_exaone import ExaoneError, ExaoneModel
@@ -765,7 +766,7 @@ async def test_recovered_session_can_reload_without_placeholder(tmp_path: Any) -
                 tools=[transfer],
                 callback_handler=None,
                 agent_id="recovery-agent",
-                session_manager=FileSessionManager("recovery-session", str(tmp_path)),
+                session_manager=SnapshotSessionManager("recovery-session", storage=LocalFileStorage(str(tmp_path))),
             )
             agent.add_middleware(InvokeModelStage, recover_tool_calls)
             return agent

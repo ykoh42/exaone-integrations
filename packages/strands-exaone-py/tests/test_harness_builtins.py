@@ -251,16 +251,20 @@ async def test_harness_subagent_uses_same_mock_provider() -> None:
 
 
 async def test_harness_web_fetch_with_synthetic_page_and_summarizer(monkeypatch: Any) -> None:
-    import importlib
+    from email.message import Message
+    from io import BytesIO
+    from urllib.request import OpenerDirector, Request
+    from urllib.response import addinfourl
 
-    fetch_module = importlib.import_module("strands_harness.tools.web_fetch")
     requests: list[dict[str, Any]] = []
 
-    async def mock_fetch(url: str) -> tuple[str, str]:
-        assert url == "https://example.com/synthetic"
-        return url, "The SYNTHETIC_PAGE value is blue."
+    def mock_open(self: OpenerDirector, request: Request, **kwargs: Any) -> addinfourl:
+        assert request.full_url == "https://example.com/synthetic"
+        headers = Message()
+        headers["Content-Type"] = "text/plain; charset=utf-8"
+        return addinfourl(BytesIO(b"The SYNTHETIC_PAGE value is blue."), headers, request.full_url, 200)
 
-    monkeypatch.setattr(fetch_module, "_fetch_direct", mock_fetch)
+    monkeypatch.setattr(OpenerDirector, "open", mock_open)
 
     def handler(request: httpx.Request) -> httpx.Response:
         requests.append(json.loads(request.content))

@@ -19,7 +19,7 @@ export EXAONE_API_KEY='your-api-key'
 Use Node.js 22 or newer. Install the provider and Strands Harness.
 
 ```bash
-npm install strands-exaone '@strands-agents/harness@~0.7.0'
+npm install strands-exaone '@strands-agents/harness@~0.8.0'
 ```
 
 ```typescript

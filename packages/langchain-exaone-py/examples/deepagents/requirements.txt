@@ -1,2 +1,2 @@
 ../..
-deepagents~=0.7.49
+deepagents~=0.7.53

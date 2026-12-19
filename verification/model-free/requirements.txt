@@ -1,11 +1,11 @@
 # CPU-only dependencies used by these isolated source-code probes.
-openai==3.68.0
+openai==3.72.0
 pydantic==2.14.4
 numpy==2.4.6
-pybase64==1.5.2
+pybase64==1.5.3
 requests==2.34.2
 ipython==9.19.1
-tqdm==4.70.1
+tqdm==4.70.2
 orjson==3.13.0
 partial-json-parser==0.2.1.1.post7
 regex==2026.12.10

@@ -29,7 +29,7 @@ describe('isolated harness file workflows', () => {
       }
       async *executeStreaming(value: string) {
         if (value !== command) throw new Error('Unexpected synthetic shell command')
-        const { stdout, stderr } = await execFileAsync('/bin/sh', ['-c', value], { cwd: dir })
+        const { stdout, stderr } = await execFileAsync('sh', ['-c', value], { cwd: dir })
         yield { type: 'executionResult' as const, exitCode: 0, stdout, stderr }
       }
       executeCodeStreaming(): never { throw new Error('Unexpected sandbox code execution') }
