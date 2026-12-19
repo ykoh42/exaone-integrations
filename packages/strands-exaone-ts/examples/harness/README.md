@@ -56,6 +56,6 @@ Enable recovery if malformed tool arguments interrupt your agent runs. The examp
 npm run tools -- --recover-tool-calls
 ```
 
-The flag registers `toolCallRecovery()` on the Harness agent's `InvokeModelStage`. It can request one correction for eligible invalid JSON before response output is delivered. See the [provider's recovery options](../../README.md#tool-call-recovery).
+The flag enables `ToolCallRecoveryPlugin`. It can request one correction for eligible invalid JSON before response output is delivered. See the [provider's recovery options](../../README.md#tool-call-recovery).
 
 See the official [Harness quickstart](https://strandsagents.com/docs/user-guide/harness/quickstart/) for the framework APIs.

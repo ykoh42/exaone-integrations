@@ -231,7 +231,21 @@ When stopping an agent stream early, use SDK cancellation APIs and let the model
 
 ## Tool-call recovery
 
-Use this optional middleware when malformed JSON tool arguments interrupt agent runs. The provider works without this middleware. The [Harness tool example](examples/harness/#optional-tool-call-recovery) enables recovery with `--recover-tool-calls`. To enable it on the Harness agent from the quick start, register it before invoking the agent:
+For recovery on both the parent and its built-in Harness subagents, pass the optional plugin when creating the harness:
+
+```typescript
+import { createHarness } from '@strands-agents/harness'
+import { ExaoneModel, ToolCallRecoveryPlugin } from 'strands-exaone'
+
+const agent = await createHarness({
+  model: new ExaoneModel(),
+  plugins: [new ToolCallRecoveryPlugin()],
+})
+```
+
+The plugin registers recovery on each agent the Harness initializes with it. It does not change retry policies. The [Harness tool example](examples/harness/#optional-tool-call-recovery) enables it with `--recover-tool-calls`.
+
+For recovery on a single agent, register the middleware directly instead:
 
 ```typescript
 import { InvokeModelStage } from '@strands-agents/sdk'

@@ -3,8 +3,10 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createHarness } from '@strands-agents/harness'
+import { tool } from '@strands-agents/sdk'
+import { z } from 'zod'
 import { describe, expect, it } from 'vitest'
-import { ExaoneModel } from '../src/index.js'
+import { ExaoneModel, ToolCallRecoveryPlugin } from '../src/index.js'
 
 const chunk = (delta: unknown, finishReason: string | null = null) => ({
   choices: [{ index: 0, delta, finish_reason: finishReason }],
@@ -130,6 +132,52 @@ describe('Strands harness built-in tools', () => {
     } finally {
       await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()))
     }
+  })
+
+  it('corrects malformed parent and child tool calls once with the recovery plugin', async () => {
+    const executions: number[] = []
+    const corrections: string[] = []
+    const results: string[] = []
+    const record = tool({
+      name: 'record',
+      description: 'Record a synthetic value.',
+      inputSchema: z.object({ value: z.number() }),
+      callback: ({ value }) => {
+        executions.push(value)
+        return 'Recorded.'
+      },
+    })
+    const fetcher: typeof fetch = async (_url, init) => {
+      const body = JSON.parse(String(init?.body))
+      const parent = body.tools.some((item: { function: { name: string } }) => item.function.name === 'subagent')
+      const name = parent ? 'subagent' : 'record'
+      const id = parent ? 'delegate' : 'child'
+      const args = JSON.stringify(parent ? { task: 'Record 42', tools: ['record'] } : { value: 42 })
+      const correcting = body.tool_choice?.type === 'function'
+      if (correcting) corrections.push(body.tool_choice.function.name)
+      else if (body.messages.some((message: { role: string }) => message.role === 'tool')) {
+        const last = body.messages.at(-1)
+        if (last.role === 'tool') results.push(last.tool_call_id)
+        return response([chunk({ content: 'Finished.' }), chunk({}, 'stop')])
+      }
+      const call = {
+        index: 0, type: 'function', id: correcting ? 'fixed' : id,
+        function: { name, arguments: correcting ? args : args.slice(0, -1) },
+      }
+      return response([chunk({ tool_calls: [call] }), chunk({}, 'tool_calls')])
+    }
+    const agent = await createHarness({
+      model: new ExaoneModel({ apiKey: 'test-key', fetch: fetcher }),
+      plugins: [new ToolCallRecoveryPlugin()],
+      tools: [record],
+      builtinTools: ['subagent'],
+      builtinPlugins: [],
+      session: false, memory: false, skills: false, caching: false, retryStrategy: null, printer: false,
+    })
+    await agent.invoke('Delegate recording 42.')
+    expect(corrections).toEqual(['subagent', 'record'])
+    expect(executions).toEqual([42])
+    expect(results.filter((id) => id === 'child' || id === 'delegate').sort()).toEqual(['child', 'delegate'])
   })
 
   it('routes a synthetic subagent task through the provider and returns its result', async () => {
