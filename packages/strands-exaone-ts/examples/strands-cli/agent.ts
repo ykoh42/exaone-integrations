@@ -11,6 +11,7 @@ const getExampleNumber = tool({
 })
 
 export const agent = await createHarness({
+  backgroundTasks: false,
   model: new ExaoneModel({
     baseURL: process.env.EXAONE_BASE_URL ?? 'https://api.exaone.ai/v1',
     preserveThinking: true,

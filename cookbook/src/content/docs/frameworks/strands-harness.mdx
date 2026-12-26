@@ -39,6 +39,8 @@ py -m venv .venv
 
 <CodeFile path="src/samples/harness_example.py" title="agent.py" />
 
+EXAONE에서는 `background_tasks=False` 설정을 권장합니다. 부모 에이전트가 서브에이전트의 작업이 끝난 뒤에 다음 요청을 보내므로 API 호출이 겹치는 일을 줄일 수 있습니다. 이 설정은 모든 도구의 백그라운드 실행을 끕니다.
+
 ## <span id="run-the-agent" aria-hidden="true"></span>실행하기
 
 <Tabs syncKey="os">

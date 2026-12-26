@@ -25,6 +25,7 @@ from strands_exaone import ExaoneModel, ExaoneRetryStrategy
 from strands_harness import create_harness
 
 agent = create_harness(
+    background_tasks=False,
     model=ExaoneModel(),
     retry_strategy=ExaoneRetryStrategy(),
     builtin_tools={"*": False},
@@ -40,6 +41,8 @@ for block in result.message["content"]:
     if "text" in block:
         print(block["text"])
 ```
+
+For EXAONE, we recommend disabling [background tasks](https://strandsagents.com/docs/user-guide/harness/configure/background-tasks/) so the parent waits for a subagent to finish before making another model request. This also disables background execution for other tools.
 
 See the [Harness examples](examples/harness/) for tools and conversation history. For the model provider alone, install `strands-exaone` and see the [Strands SDK examples](examples/sdk/). The provider supports `strands-agents` 1.63.0 and newer 1.x releases.
 
@@ -160,6 +163,7 @@ from strands_harness import create_harness
 from strands_exaone import ExaoneRetryStrategy
 
 agent = create_harness(
+    background_tasks=False,
     model=ExaoneModel(),
     retry_strategy=ExaoneRetryStrategy(),
     builtin_tools={"*": False, "read": {"media": False}},
@@ -213,7 +217,11 @@ from strands_harness import create_harness
 from strands_exaone import ExaoneModel
 from strands_exaone.recovery import ToolCallRecoveryPlugin
 
-agent = create_harness(model=ExaoneModel(), plugins=[ToolCallRecoveryPlugin()])
+agent = create_harness(
+    background_tasks=False,
+    model=ExaoneModel(),
+    plugins=[ToolCallRecoveryPlugin()],
+)
 ```
 
 The plugin registers recovery on each agent the Harness initializes with it. It does not change retry policies. The [Harness tool example](examples/harness/#optional-tool-call-recovery) enables it with `--recover-tool-calls`.
@@ -282,6 +290,7 @@ from strands_harness import create_harness
 from strands_exaone import ExaoneModel
 
 agent = create_harness(
+    background_tasks=False,
     model=ExaoneModel(max_retries=1, max_retry_delay=10),
     retry_strategy=None,
 )

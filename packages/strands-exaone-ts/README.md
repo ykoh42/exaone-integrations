@@ -27,6 +27,7 @@ import { createHarness } from '@strands-agents/harness'
 import { ExaoneModel, ExaoneRetryStrategy } from 'strands-exaone'
 
 const agent = await createHarness({
+  backgroundTasks: false,
   model: new ExaoneModel(),
   retryStrategy: new ExaoneRetryStrategy(),
   builtinTools: { '*': false },
@@ -47,6 +48,8 @@ try {
   await agent.shutdown()
 }
 ```
+
+For EXAONE, we recommend disabling [background tasks](https://strandsagents.com/docs/user-guide/harness/configure/background-tasks/) so the parent waits for a subagent to finish before making another model request. This also disables background execution for other tools.
 
 See the [Harness examples](examples/harness/) for tools and conversation history. For the model provider alone, install `strands-exaone` and see the [Strands SDK examples](examples/sdk/). The provider supports `@strands-agents/sdk` 1.24 and newer within 1.x and Zod 4.5.4 and newer within 4.x.
 
@@ -167,6 +170,7 @@ import { createHarness } from '@strands-agents/harness'
 import { ExaoneModel, ExaoneRetryStrategy } from 'strands-exaone'
 
 const agent = await createHarness({
+  backgroundTasks: false,
   model: new ExaoneModel(),
   retryStrategy: new ExaoneRetryStrategy(),
   builtinTools: { '*': false, read: { media: false } },
@@ -220,6 +224,7 @@ import { createHarness } from '@strands-agents/harness'
 import { ExaoneModel } from 'strands-exaone'
 
 const agent = await createHarness({
+  backgroundTasks: false,
   model: new ExaoneModel({ maxRetries: 1, maxRetryDelayMs: 10_000 }),
   retryStrategy: null,
 })
@@ -238,6 +243,7 @@ import { createHarness } from '@strands-agents/harness'
 import { ExaoneModel, ToolCallRecoveryPlugin } from 'strands-exaone'
 
 const agent = await createHarness({
+  backgroundTasks: false,
   model: new ExaoneModel(),
   plugins: [new ToolCallRecoveryPlugin()],
 })

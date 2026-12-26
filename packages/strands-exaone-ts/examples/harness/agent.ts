@@ -9,6 +9,7 @@ if (!prompt) {
   process.exitCode = 1
 } else {
   const agent = await createHarness({
+    backgroundTasks: false,
     model: new ExaoneModel({ baseURL: process.env.EXAONE_BASE_URL ?? 'https://api.exaone.ai/v1' }),
     retryStrategy: new ExaoneRetryStrategy(),
     builtinTools: {

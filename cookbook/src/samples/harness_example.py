@@ -10,6 +10,7 @@ def lookup_order(order_id: str) -> str:
 
 
 agent = create_harness(
+    background_tasks=False,
     model=ExaoneModel(reasoning_effort="max"),
     tools=[lookup_order],
     retry_strategy=ExaoneRetryStrategy(),

@@ -21,7 +21,9 @@ Save this code as `agent.ts` in the working directory.
 
 <CodeFile path="src/samples/strands_cli_agent.ts" title="agent.ts" />
 
-The retry strategy follows delays supplied by the EXAONE server, and the `read` setting avoids sending images to the text-only model.
+We recommend `backgroundTasks: false` with EXAONE so the parent waits for a subagent to finish before making another model request. This turns off background execution for all tools.
+
+The parent agent’s retry strategy follows delays supplied by the EXAONE server, and the `read` setting avoids sending images to the text-only model.
 
 ## <span id="실행하기" aria-hidden="true"></span>Run the CLI
 

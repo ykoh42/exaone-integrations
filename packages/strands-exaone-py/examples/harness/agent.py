@@ -22,6 +22,7 @@ def make_agent(*, model: Model | None = None, allow_file_read: bool = False, web
     if model is None:
         model = ExaoneModel()
     return create_harness(
+        background_tasks=False,
         model=model,
         retry_strategy=ExaoneRetryStrategy(),
         builtin_tools=builtin_tools,

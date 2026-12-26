@@ -15,6 +15,7 @@ def get_example_number() -> int:
 
 
 agent = create_harness(
+    background_tasks=False,
     model=ExaoneModel(
         base_url=os.environ.get("EXAONE_BASE_URL", "https://api.exaone.ai/v1"),
         preserve_thinking=True,

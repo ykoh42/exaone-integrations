@@ -22,6 +22,7 @@ def main() -> None:
     parser.add_argument("--recover-tool-calls", action="store_true", help="Retry an eligible malformed tool call")
     args = parser.parse_args()
     agent = create_harness(
+        background_tasks=False,
         model=ExaoneModel(),
         retry_strategy=ExaoneRetryStrategy(),
         tools=[get_ticket],

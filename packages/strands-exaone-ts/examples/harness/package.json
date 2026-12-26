@@ -9,14 +9,14 @@
   },
   "dependencies": {
     "@strands-agents/harness": "~0.8.0",
-    "@strands-agents/sdk": "1.29.0",
+    "@strands-agents/sdk": "1.30.0",
     "strands-exaone": "file:../..",
     "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   },
   "allowScripts": {
     "esbuild": true
