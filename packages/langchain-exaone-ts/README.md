@@ -19,7 +19,7 @@ export EXAONE_API_KEY='your-api-key'
 Use Node.js 22 or newer for the Deep Agents example.
 
 ```bash
-npm install langchain-exaone 'deepagents@~1.17.0' langchain @langchain/core
+npm install langchain-exaone 'deepagents@~1.18.0' langchain @langchain/core
 ```
 
 ```typescript
